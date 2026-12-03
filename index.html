@@ -362,30 +362,44 @@
       <div id="chart-3d"></div>
 
       <!-- Summary box -->
-      <div id="summary-box">
-        <h2>Overview</h2>
+    <div id="summary-box">
+  <h2>Overview</h2>
 
-        <div class="summary-row">
-          <div class="summary-label">Primary Institution</div>
-          <div class="summary-value" id="summary-primary">Dalhousie University</div>
-        </div>
+  <div class="summary-row">
+    <div class="summary-label">Primary Institution</div>
+    <div class="summary-value" id="summary-primary">Dalhousie University</div>
+  </div>
 
-        <div class="summary-row">
-          <div class="summary-label">Total Revenue</div>
-          <div class="summary-value">$0.0M</div>
-        </div>
+  <div class="summary-row">
+    <div class="summary-label">Fiscal Year</div>
+    <div class="summary-value" id="summary-year">2024–25</div>
+  </div>
 
-        <div class="summary-row">
-          <div class="summary-label">Total Expenses</div>
-          <div class="summary-value">$0.0M</div>
-        </div>
+  <div class="summary-row">
+    <div class="summary-label">Total Revenue</div>
+    <div class="summary-value" id="summary-revenue">$967.0M</div>
+  </div>
 
-        <div class="summary-row">
-          <div class="summary-label">Net Surplus / Deficit</div>
-          <div class="summary-value">TBD</div>
-        </div>
-      </div>
-    </div> <!-- end main card -->
+  <div class="summary-row">
+    <div class="summary-label">Total Expenses</div>
+    <div class="summary-value" id="summary-expenses">$912.1M</div>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-label">Reported Surplus / Deficit</div>
+    <div class="summary-value" id="summary-result">$54.9M surplus</div>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-label">Surplus Margin</div>
+    <div class="summary-value" id="summary-margin">5.7%</div>
+  </div>
+
+  <p class="summary-note">
+    Source: Audited financial statements. All amounts in Canadian dollars.
+    Reported annual results may include accounting adjustments.
+  </p>
+</div>
 
     <!-- ======================== SMU INTERPRETATION BOX (CHART TAB) ======================== -->
 <div id="smu-interpretation" class="card" style="display:none; margin-top:20px;">
@@ -1501,100 +1515,181 @@ const sankeyDatasets = {
 <!-- ====================== END BLOCK 7 ====================== -->
 
 
-<!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
+<<!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+
   const instButtons = document.querySelectorAll(".inst-button");
-  const summaryPrimary = document.getElementById("summary-primary");
 
-  // Interpretation boxes inside the CHART TAB
-  const smuBox   = document.getElementById("smu-interpretation");
-  const kingsBox = document.getElementById("kings-interpretation-chart");
-  const msvuBox  = document.getElementById("msvu-interpretation");
-  const unbBox   = document.getElementById("unb-interpretation");
-  const wluBox   = document.getElementById("wlu-interpretation");
-  const astBox   = document.getElementById("ast-interpretation");
+  // ============================
+  // AUDITED FINANCIAL SUMMARIES
+  // Fiscal year: 2024–25
+  // Amounts: millions of CAD
+  // ============================
 
-  // Map HTML button keys to Institutions enum
-  const instKeyMap = {
-    dal:   Institutions.DAL,
-    smu:   Institutions.SMU,
-    kings: Institutions.KINGS,
-    msvu:  Institutions.MSVU,
-    unb:   Institutions.UNB,
-    wlu:   Institutions.WLU,
-    ast:   Institutions.AST
+  const financialSummaries = {
+    [Institutions.DAL]: {
+      revenue: 967.006,
+      expenses: 912.061,
+      result: 54.945
+    },
+
+    [Institutions.SMU]: {
+      revenue: 175.822,
+      expenses: 178.495,
+      result: -5.437
+    },
+
+    [Institutions.KINGS]: {
+      revenue: 26.226559,
+      expenses: 26.876041,
+      result: -0.462332
+    },
+
+    [Institutions.MSVU]: {
+      revenue: 84.610652,
+      expenses: 82.846767,
+      result: 1.763885
+    },
+
+    [Institutions.UNB]: {
+      revenue: 420.772,
+      expenses: 405.263,
+      result: 15.509
+    },
+
+    [Institutions.WLU]: {
+      revenue: 453.592,
+      expenses: 450.532,
+      result: 3.060
+    },
+
+    [Institutions.AST]: {
+      revenue: 3.708230,
+      expenses: 3.628826,
+      result: 0.112093
+    }
   };
 
-  // Update institution name in summary
+  // ============================
+  // OVERVIEW ELEMENTS
+  // ============================
+
+  const summaryPrimary = document.getElementById("summary-primary");
+  const summaryYear = document.getElementById("summary-year");
+  const summaryRevenue = document.getElementById("summary-revenue");
+  const summaryExpenses = document.getElementById("summary-expenses");
+  const summaryResult = document.getElementById("summary-result");
+  const summaryMargin = document.getElementById("summary-margin");
+
+  function formatMoney(value) {
+    const amount = Math.abs(value).toFixed(1);
+    return value < 0 ? `-$${amount}M` : `$${amount}M`;
+  }
+
   function updateSummaryInstitution() {
     const dataset = sankeyDatasets[currentInstitution];
+    const summary = financialSummaries[currentInstitution];
 
-    if (dataset && summaryPrimary) {
+    if (!dataset || !summary) return;
+
+    if (summaryPrimary) {
       summaryPrimary.textContent = dataset.name;
     }
+
+    if (summaryYear) {
+      summaryYear.textContent = "2024–25 (Audited)";
+    }
+
+    if (summaryRevenue) {
+      summaryRevenue.textContent = formatMoney(summary.revenue);
+    }
+
+    if (summaryExpenses) {
+      summaryExpenses.textContent = formatMoney(summary.expenses);
+    }
+
+    if (summaryResult) {
+      summaryResult.textContent =
+        summary.result < 0
+          ? `${formatMoney(summary.result)} deficit`
+          : `${formatMoney(summary.result)} surplus`;
+    }
+
+    if (summaryMargin) {
+      summaryMargin.textContent =
+        `${(summary.result / summary.revenue * 100).toFixed(1)}%`;
+    }
   }
 
-  // Show/hide interpretation boxes
+  // ============================
+  // INTERPRETATION BOXES
+  // ============================
+
+  const interpretationBoxes = {
+    smu: document.getElementById("smu-interpretation"),
+    kings: document.getElementById("kings-interpretation-chart"),
+    msvu: document.getElementById("msvu-interpretation"),
+    unb: document.getElementById("unb-interpretation"),
+    wlu: document.getElementById("wlu-interpretation"),
+    ast: document.getElementById("ast-interpretation")
+  };
+
   function updateInterpretationBoxes(shortKey) {
-    // Hide all interpretation boxes
-    if (smuBox)   smuBox.style.display = "none";
-    if (kingsBox) kingsBox.style.display = "none";
-    if (msvuBox)  msvuBox.style.display = "none";
-    if (unbBox)   unbBox.style.display = "none";
-    if (wluBox)   wluBox.style.display = "none";
-    if (astBox)   astBox.style.display = "none";
+    Object.values(interpretationBoxes).forEach(box => {
+      if (box) box.style.display = "none";
+    });
 
-    // Show the selected institution's box
-    if (shortKey === "smu" && smuBox) {
-      smuBox.style.display = "block";
-    }
+    const selectedBox = interpretationBoxes[shortKey];
 
-    if (shortKey === "kings" && kingsBox) {
-      kingsBox.style.display = "block";
-    }
-
-    if (shortKey === "msvu" && msvuBox) {
-      msvuBox.style.display = "block";
-    }
-
-    if (shortKey === "unb" && unbBox) {
-      unbBox.style.display = "block";
-    }
-
-    if (shortKey === "wlu" && wluBox) {
-      wluBox.style.display = "block";
-    }
-
-    if (shortKey === "ast" && astBox) {
-      astBox.style.display = "block";
+    if (selectedBox) {
+      selectedBox.style.display = "block";
     }
   }
 
-  // Button listeners
+  // ============================
+  // INSTITUTION KEY MAP
+  // ============================
+
+  const instKeyMap = {
+    dal: Institutions.DAL,
+    smu: Institutions.SMU,
+    kings: Institutions.KINGS,
+    msvu: Institutions.MSVU,
+    unb: Institutions.UNB,
+    wlu: Institutions.WLU,
+    ast: Institutions.AST
+  };
+
+  // ============================
+  // BUTTON LISTENERS
+  // ============================
+
   instButtons.forEach(btn => {
     btn.addEventListener("click", () => {
+
       const shortKey = btn.getAttribute("data-inst");
       const fullKey = instKeyMap[shortKey];
 
       if (!fullKey) return;
 
-      // Update active button
       instButtons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
 
-      // Switch dataset and redraw chart
       setInstitution(fullKey);
 
-      // Update summary and interpretation box
       updateSummaryInstitution();
       updateInterpretationBoxes(shortKey);
     });
   });
 
-  // Initial load
+  // ============================
+  // INITIAL LOAD
+  // ============================
+
   updateSummaryInstitution();
   updateInterpretationBoxes("dal");
+
 });
 </script>
 <!-- ================== END BLOCK 8 ================== -->
