@@ -352,7 +352,7 @@ body {
     <div class="hero-subtitle">
       Comparative analysis of university financial flows
       (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU,
-      and Atlantic School of Theology) presented in a clean
+      Atlantic School of Theology, and UPEI) presented in a clean
       modern analytics style.
     </div>
   </header>
@@ -391,6 +391,7 @@ body {
         <button class="control-button inst-button" data-inst="unb">UNB</button>
         <button class="control-button inst-button" data-inst="wlu">WLU</button>
         <button class="control-button inst-button" data-inst="ast">Atlantic School of Theology</button>
+        <button class="control-button inst-button" data-inst="upei">UPEI</button>
       </div>
 
       <!-- Chart display controls -->
@@ -561,7 +562,7 @@ body {
 
       <p>The University of New Brunswick Sankey is based on the <strong>audited consolidated financial
       statements for the year ended April 30, 2025</strong>. Unlike Saint Mary’s and King’s, which report
-      highly granular line items inside a single operating structure, organizes its finances around
+      highly granular line items inside a single operating structure, UNB organizes its finances around
       four main hubs: the <em>Operating Fund</em>, the <em>Restricted/Research Fund</em>, the
       <em>Ancillary Fund</em>, and the <em>Capital Fund</em>.</p>
 
@@ -571,11 +572,11 @@ body {
       Restricted/Research Fund, ancillary revenues to the Ancillary Fund, and deferred capital
       contributions to the Capital Fund.</p>
 
-      <p>On the right, the flows represent ’s major functional expenses: instruction and non-sponsored
+      <p>On the right, the flows represent UNB’s major functional expenses: instruction and non-sponsored
       research, research activity funded through restricted grants, administration and general operations,
       plant operations, student services, library, central computing, scholarships and bursaries, ancillary
       operations, and amortization of capital assets. The relatively small number of large functional
-      categories reflects ’s <strong>consolidated, high-level reporting style</strong>.</p>
+      categories reflects UNB’s <strong>consolidated, high-level reporting style</strong>.</p>
 
       <p>Importantly, the <strong>shape</strong> of the diagram (clean, with limited overlap) is a consequence
       of this reporting structure, not a difference in the visualization code. The same Sankey engine is
@@ -649,6 +650,24 @@ body {
       <p><em>Overall, WLU's financial profile is characterized by substantial reliance on student fees
       and government grants, a high concentration of expenditure in personnel, and a positive but
       relatively modest annual surplus.</em></p>
+    </div>
+
+    <!-- UNIVERSITY OF PRINCE EDWARD ISLAND -->
+    <div id="upei-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+      <h2>University of Prince Edward Island – Interpretation Notes</h2>
+
+      <div class="card-subtitle">
+        Based on the <em>Consolidated Financial Statements for the Year Ended April 30, 2026</em>.
+      </div>
+
+      <p>
+         UPEI reported $244.5 million in revenue and $231.9 million in expenditures
+  in 2025–26, producing a surplus of $12.7 million before inter-fund transfers.
+  Its finances are divided across five funds: Operating, Research,
+  Post-retirement Benefits, Capital Assets, and Endowment. The Post-retirement
+  Benefits Fund recorded a deficit, while the Operating and Research Funds
+  recorded surpluses. Inter-fund transfers are reported separately in Note 18.
+      </p>
     </div>
 
   </section>
@@ -798,9 +817,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <!-- =========================================================
      BLOCK 6 — SANKEY DATA FRAMEWORK
-     
-     KEEP YOUR EXISTING BLOCK 6 HERE.
-     DO NOT REPLACE OR REWRITE YOUR DATA.
+
+     Institution identifiers and data framework.
      ========================================================= -->
 
 <script>
@@ -811,7 +829,8 @@ const Institutions = {
   MSVU: "msvu",
   UNB: "unb",
   WLU: "wlu",
-  AST: "ast"
+  AST: "ast",
+  UPEI: "upei"
 };
 
 let currentInstitution = Institutions.DAL;
@@ -1294,6 +1313,120 @@ const sankeyDatasets = {
     ]
   },
 
+  // ====================== UNIVERSITY OF PRINCE EDWARD ISLAND ======================
+  [Institutions.UPEI]: {
+    name: "University of Prince Edward Island",
+    fiscalYear: "Year ended April 30, 2026",
+    currencyNote: "All amounts in millions of dollars (UPEI Consolidated Financial Statements 2026).",
+
+    nodes: [
+      // Revenue sources (0–10)
+      "Government Grants & Contracts – Operating",  //0
+      "Government Grants & Contracts – Capital",    //1
+      "Student Fees",                               //2
+      "Ancillaries",                                //3
+      "Sales & Other Revenues",                     //4
+      "Investment Income – Operating",              //5
+      "Investment Income – Post-retirement",        //6
+      "Amortization of Deferred Capital Revenue",    //7
+      "Change in Fair Value of Derivatives",         //8
+      "Research Fund Revenue",                      //9
+      "Endowment Additions",                        //10
+
+      // Funds (11–15)
+      "Operating Fund",                             //11
+      "Research Fund",                              //12
+      "Post-retirement Benefits Fund",               //13
+      "Capital Assets Fund",                        //14
+      "Endowment Fund",                             //15
+
+      // Operating Fund expenditures (16–25)
+      "Operating: Salaries & Benefits",             //16
+      "Operating: Supplies",                        //17
+      "Operating: Depreciation",                    //18
+      "Operating: Other",                           //19
+      "Operating: Utilities",                       //20
+      "Operating: Travel",                          //21
+      "Operating: Repairs & Maintenance",           //22
+      "Operating: Library Subscriptions",           //23
+      "Operating: Externally Contracted Services",  //24
+      "Operating: Scholarships & Bursaries",        //25
+
+      // Research Fund expenditures (26–32)
+      "Research: Salaries & Benefits",              //26
+      "Research: Supplies",                         //27
+      "Research: Other",                            //28
+      "Research: Travel",                           //29
+      "Research: Repairs & Maintenance",            //30
+      "Research: Externally Contracted Services",   //31
+      "Research: Scholarships",                    //32
+
+      // Other fund expenditures / allocations (33–35)
+      "Post-retirement Benefits",                   //33
+      "Capital Assets: Interest",                   //34
+      "Endowment Principal Retained"                //35
+    ],
+
+    links: [
+      // -------- REVENUE → FUNDS (values in millions) --------
+
+      // Operating Fund
+      { source: 0, target: 11, value: 104.545361 },
+      { source: 2, target: 11, value: 66.674391 },
+      { source: 3, target: 11, value: 11.883074 },
+      { source: 4, target: 11, value: 20.800469 },
+      { source: 5, target: 11, value: 6.060877 },
+
+      // Research Fund
+      { source: 9, target: 12, value: 18.591215 },
+
+      // Post-retirement Benefits Fund
+      { source: 6, target: 13, value: 5.543668 },
+
+      // Capital Assets Fund
+      { source: 1, target: 14, value: 2.090028 },
+      { source: 7, target: 14, value: 4.944392 },
+      { source: 8, target: 14, value: 0.738256 },
+
+      // Endowment Fund
+      // Direct additions to fund balance, not operating revenue
+      { source: 10, target: 15, value: 3.250067 },
+
+
+      // -------- FUNDS → USES (expenditures) --------
+
+      // Operating Fund — total: $203.695492M
+      { source: 11, target: 16, value: 127.777312 },
+      { source: 11, target: 17, value: 14.452713 },
+      { source: 11, target: 18, value: 13.841810 },
+      { source: 11, target: 19, value: 5.958353 },
+      { source: 11, target: 20, value: 9.325944 },
+      { source: 11, target: 21, value: 2.217040 },
+      { source: 11, target: 22, value: 4.412117 },
+      { source: 11, target: 23, value: 2.809355 },
+      { source: 11, target: 24, value: 6.307472 },
+      { source: 11, target: 25, value: 16.593376 },
+
+      // Research Fund — total: $15.677937M
+      { source: 12, target: 26, value: 7.943380 },
+      { source: 12, target: 27, value: 2.094888 },
+      { source: 12, target: 28, value: 0.150254 },
+      { source: 12, target: 29, value: 1.346710 },
+      { source: 12, target: 30, value: 0.039992 },
+      { source: 12, target: 31, value: 4.001885 },
+      { source: 12, target: 32, value: 0.100828 },
+
+      // Post-retirement Benefits Fund
+      { source: 13, target: 33, value: 9.464228 },
+
+      // Capital Assets Fund
+      { source: 14, target: 34, value: 3.038683 },
+
+      // Endowment Fund
+      { source: 15, target: 35, value: 3.250067 }
+    ]
+  },
+
   // ====================== WILFRID LAURIER UNIVERSITY ======================
   [Institutions.WLU]: {
     name: "Wilfrid Laurier University",
@@ -1519,7 +1652,7 @@ const sankeyDatasets = {
 <!-- ====================== END BLOCK 7 ====================== -->
 
 
-<<!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
+<!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -1527,7 +1660,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ============================
   // AUDITED FINANCIAL SUMMARIES
-  // Fiscal year: 2024–25
   // Amounts: millions of CAD
   // ============================
 
@@ -1572,7 +1704,22 @@ document.addEventListener("DOMContentLoaded", () => {
       revenue: 3.708230,
       expenses: 3.628826,
       result: 0.112093
+    },
+
+    // UPEI — 2025–26 audited statements
+    [Institutions.UPEI]: {
+      revenue: 244.529534,
+      expenses: 231.876340,
+      result: 12.653194
     }
+  };
+
+  // ============================
+  // FISCAL YEARS
+  // ============================
+
+  const financialYears = {
+    [Institutions.UPEI]: "2025–26 (Audited)"
   };
 
   // ============================
@@ -1602,7 +1749,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (summaryYear) {
-      summaryYear.textContent = "2024–25 (Audited)";
+      summaryYear.textContent =
+        financialYears[currentInstitution] || "2024–25 (Audited)";
     }
 
     if (summaryRevenue) {
@@ -1636,7 +1784,8 @@ document.addEventListener("DOMContentLoaded", () => {
     msvu: document.getElementById("msvu-interpretation"),
     unb: document.getElementById("unb-interpretation"),
     wlu: document.getElementById("wlu-interpretation"),
-    ast: document.getElementById("ast-interpretation")
+    ast: document.getElementById("ast-interpretation"),
+    upei: document.getElementById("upei-interpretation")
   };
 
   function updateInterpretationBoxes(shortKey) {
@@ -1662,7 +1811,8 @@ document.addEventListener("DOMContentLoaded", () => {
     msvu: Institutions.MSVU,
     unb: Institutions.UNB,
     wlu: Institutions.WLU,
-    ast: Institutions.AST
+    ast: Institutions.AST,
+    upei: Institutions.UPEI
   };
 
   // ============================
