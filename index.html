@@ -1492,51 +1492,38 @@ const sankeyDatasets = {
 <!-- ====================== END BLOCK 7 ====================== -->
 
 
-<!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
-<script>
+// ====================== BLOCK 8: INSTITUTION BUTTONS + INTERPRETATION ======================
+
 document.addEventListener("DOMContentLoaded", () => {
   const instButtons = document.querySelectorAll(".inst-button");
-  const summaryPrimary = document.getElementById("summary-primary");
 
-  // Interpretation boxes inside the CHART TAB
-  const smuBox   = document.getElementById("smu-interpretation");
-  const kingsBox = document.getElementById("kings-interpretation-chart");
-  const msvuBox  = document.getElementById("msvu-interpretation");
-  const unbBox   = document.getElementById("unb-interpretation");
-  const wluBox   = document.getElementById("wlu-interpretation");
-  const astBox   = document.getElementById("ast-interpretation");
+  const smuBox = document.getElementById("smu-interpretation");
+  const kingsBox = document.getElementById("kings-interpretation");
+  const msvuBox = document.getElementById("msvu-interpretation");
+  const unbBox = document.getElementById("unb-interpretation");
+  const wluBox = document.getElementById("wlu-interpretation");
+  const astBox = document.getElementById("ast-interpretation");
 
-  // Map HTML button keys to Institutions enum
   const instKeyMap = {
-    dal:   Institutions.DAL,
-    smu:   Institutions.SMU,
+    dal: Institutions.DAL,
+    smu: Institutions.SMU,
     kings: Institutions.KINGS,
-    msvu:  Institutions.MSVU,
-    unb:   Institutions.UNB,
-    wlu:   Institutions.WLU,
-    ast:   Institutions.AST
+    msvu: Institutions.MSVU,
+    unb: Institutions.UNB,
+    wlu: Institutions.WLU,
+    ast: Institutions.AST
   };
 
-  // Update institution name in summary
-  function updateSummaryInstitution() {
-    const dataset = sankeyDatasets[currentInstitution];
-
-    if (dataset && summaryPrimary) {
-      summaryPrimary.textContent = dataset.name;
-    }
-  }
-
-  // Show/hide interpretation boxes
   function updateInterpretationBoxes(shortKey) {
-    // Hide all interpretation boxes
-    if (smuBox)   smuBox.style.display = "none";
+    // Hide all interpretation boxes first
+    if (smuBox) smuBox.style.display = "none";
     if (kingsBox) kingsBox.style.display = "none";
-    if (msvuBox)  msvuBox.style.display = "none";
-    if (unbBox)   unbBox.style.display = "none";
-    if (wluBox)   wluBox.style.display = "none";
-    if (astBox)   astBox.style.display = "none";
+    if (msvuBox) msvuBox.style.display = "none";
+    if (unbBox) unbBox.style.display = "none";
+    if (wluBox) wluBox.style.display = "none";
+    if (astBox) astBox.style.display = "none";
 
-    // Show the selected institution's box
+    // Show the selected institution's interpretation
     if (shortKey === "smu" && smuBox) {
       smuBox.style.display = "block";
     }
@@ -1557,38 +1544,42 @@ document.addEventListener("DOMContentLoaded", () => {
       wluBox.style.display = "block";
     }
 
-    if (shortKey === "ast" && astBox) {
-      astBox.style.display = "block";
+    if (shortKey === "ast") {
+      console.log("AST button clicked");
+      console.log("AST box found:", astBox);
+
+      if (astBox) {
+        astBox.style.display = "block";
+      }
     }
   }
 
-  // Button listeners
   instButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       const shortKey = btn.getAttribute("data-inst");
       const fullKey = instKeyMap[shortKey];
 
-      if (!fullKey) return;
+      if (!fullKey) {
+        console.error("Institution not found:", shortKey);
+        return;
+      }
 
       // Update active button
-      instButtons.forEach(b => b.classList.remove("active"));
+      instButtons.forEach(button => {
+        button.classList.remove("active");
+      });
+
       btn.classList.add("active");
 
-      // Switch dataset and redraw chart
+      // Update chart and summary
       setInstitution(fullKey);
-
-      // Update summary and interpretation box
       updateSummaryInstitution();
+
+      // Update interpretation notes
       updateInterpretationBoxes(shortKey);
     });
   });
-
-  // Initial load
-  updateSummaryInstitution();
-  updateInterpretationBoxes("dal");
 });
-</script>
-<!-- ================== END BLOCK 8 ================== -->
 
 
 
