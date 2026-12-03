@@ -285,7 +285,7 @@
   <div class="hero-title">Financial Flow Dashboard</div>
 
   <div class="hero-subtitle">
-    Comparative analysis of university financial flows (Dalhousie, Saint Mary’s, King’s College)
+    Comparative analysis of university financial flows (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU, and Atlantic School of Theology)
     presented in a clean modern analytics style.
   </div>
 
@@ -304,7 +304,7 @@
       <div class="card-title">University Financial Flow – Sankey View</div>
       <div class="card-subtitle">
         This view will show how revenues and transfers move through funds and expenses
-        for Dalhousie, Saint Mary’s, and King’s College.
+        for Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU, and Atlantic School of Theology.
       </div>
 
       <!-- Institution selector -->
@@ -312,10 +312,11 @@
         <button class="control-button inst-button active" data-inst="dal">Dalhousie</button>
         <button class="control-button inst-button" data-inst="smu">Saint Mary’s</button>
         <button class="control-button inst-button" data-inst="kings">King’s College</button>
-        <button class="control-button inst-button" data-inst="msvu">MSVU</button> 
-        <button class="control-button inst-button" data-inst="unb">UNB</button> 	
-      	<button class="control-button inst-button" data-inst="wlu">WLU</button>
-	  </div>
+        <button class="control-button inst-button" data-inst="msvu">MSVU</button>
+        <button class="control-button inst-button" data-inst="unb">UNB</button>
+        <button class="control-button inst-button" data-inst="wlu">WLU</button>
+        <button class="control-button inst-button" data-inst="ast">Atlantic School of Theology</button>
+      </div>
 
       <!-- Mode controls -->
       <div class="control-row">
@@ -389,8 +390,6 @@
 </div>
 <!-- ====================== END SMU INTERPRETATION BOX ====================== -->
 
-
-
 <!-- ======================== KING'S INTERPRETATION BOX (CHART TAB) ======================== -->
 <div id="kings-interpretation-chart" class="card" style="display:none; margin-top:20px;">
   <div class="card-title">University of King’s College – Interpretation Notes</div>
@@ -441,8 +440,6 @@
 </div>
 <!-- ====================== END KING'S INTERPRETATION BOX ====================== -->
 
-
-
 <!-- ======================== MSVU INTERPRETATION BOX (CHART TAB) ======================== -->
 <div id="msvu-interpretation" class="card" style="display:none; margin-top:20px;">
   <div class="card-title">Mount Saint Vincent University – Interpretation Notes</div>
@@ -485,7 +482,7 @@ Instead, they must recognize it slowly over time, as the building is used.
 </div>
 <!-- ====================== END MSVU INTERPRETATION BOX ====================== -->
 
-<!-- ======================  INTERPRETATION BOX ====================== -->
+<!-- ====================== UNB INTERPRETATION BOX ====================== -->
 <div id="unb-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
 
   <h2>Interpreting the  Sankey</h2>
@@ -525,6 +522,7 @@ Instead, they must recognize it slowly over time, as the building is used.
 
 </div>
 <!-- ====================== END UNB INTERPRETATION BOX ====================== -->
+
 <!-- ====================== WLU INTERPRETATION BOX ====================== -->
 <div id="wlu-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
 
@@ -705,7 +703,8 @@ const Institutions = {
   KINGS: "kings",
   MSVU: "msvu",
   UNB: "unb",
-  WLU: "wlu"
+  WLU: "wlu",
+  AST: "ast"
 };
 
 let currentInstitution = Institutions.DAL;
@@ -1106,7 +1105,7 @@ const sankeyDatasets = {
   },   // ← IMPORTANT: comma after MSVU block
 
 
-   // ====================== UNIVERSITY OF NEW BRUNSWICK ======================
+     // ====================== UNIVERSITY OF NEW BRUNSWICK ======================
   [Institutions.UNB]: {
     name: "University of New Brunswick",
     fiscalYear: "Year ended April 30, 2025 (Audited Financial Statements)",
@@ -1124,7 +1123,7 @@ const sankeyDatasets = {
 
       // Funds / Hubs (8–11)
       "Operating Fund",                           //8
-      "Restricted / Research Fund",               //9
+      "Restricted / Research Fund",                //9
       "Ancillary Fund",                           //10
       "Capital Fund",                             //11
 
@@ -1148,43 +1147,43 @@ const sankeyDatasets = {
       // REVENUE → FUNDS (values in millions)
 
       // Operating revenues
-      { source: 0, target: 8, value: 137.850 },   // Government grants → Operating
-      { source: 1, target: 8, value: 130.154 },   // Tuition & fees → Operating
-      { source: 3, target: 8, value: 30.164 },    // Investment income → Operating
-      { source: 5, target: 8, value: 20.798 },    // Services & other → Operating
-      { source: 7, target: 8, value: 2.031 },     // Donations → Operating
+      { source: 0, target: 8, value: 137.850 },
+      { source: 1, target: 8, value: 130.154 },
+      { source: 3, target: 8, value: 30.164 },
+      { source: 5, target: 8, value: 20.798 },
+      { source: 7, target: 8, value: 2.031 },
 
       // Restricted / research revenues
-      { source: 2, target: 9, value: 64.938 },    // Research & restricted grants → Restricted / Research fund
+      { source: 2, target: 9, value: 64.938 },
 
       // Ancillary revenues
-      { source: 4, target: 10, value: 22.779 },   // Ancillary revenue → Ancillary fund
+      { source: 4, target: 10, value: 22.779 },
 
       // Capital revenues
-      { source: 6, target: 11, value: 12.058 },   // DCC amortization → Capital fund
+      { source: 6, target: 11, value: 12.058 },
 
       // FUNDS → EXPENSES
 
-      // Operating fund → core operating expenses
-      { source: 8, target: 12, value: 155.807 },  // Instruction & non-sponsored research
-      { source: 8, target: 14, value: 41.270 },   // Administration & general
-      { source: 8, target: 15, value: 39.021 },   // Plant operations
-      { source: 8, target: 16, value: 21.114 },   // Scholarships & bursaries
-      { source: 8, target: 18, value: 16.584 },   // Student services
-      { source: 8, target: 19, value: 15.124 },   // Library
-      { source: 8, target: 20, value: 9.444 },    // Central computing
-      { source: 8, target: 21, value: 4.018 },    // Non-credit instruction
-      { source: 8, target: 22, value: 3.047 },    // Other
-      { source: 8, target: 23, value: 1.453 },    // Employee future benefits
+      // Operating fund
+      { source: 8, target: 12, value: 155.807 },
+      { source: 8, target: 14, value: 41.270 },
+      { source: 8, target: 15, value: 39.021 },
+      { source: 8, target: 16, value: 21.114 },
+      { source: 8, target: 18, value: 16.584 },
+      { source: 8, target: 19, value: 15.124 },
+      { source: 8, target: 20, value: 9.444 },
+      { source: 8, target: 21, value: 4.018 },
+      { source: 8, target: 22, value: 3.047 },
+      { source: 8, target: 23, value: 1.453 },
 
-      // Restricted / research fund → research expenses
-      { source: 9, target: 13, value: 60.737 },   // Research & restricted grants & contracts
+      // Restricted / research fund
+      { source: 9, target: 13, value: 60.737 },
 
-      // Ancillary fund → ancillary expenses
-      { source: 10, target: 17, value: 18.635 },  // Ancillaries (residences, food, etc.)
+      // Ancillary fund
+      { source: 10, target: 17, value: 18.635 },
 
-      // Capital fund → amortization expense
-      { source: 11, target: 24, value: 19.009 }   // Amortization of capital assets
+      // Capital fund
+      { source: 11, target: 24, value: 19.009 }
     ]
   },
 
@@ -1223,34 +1222,85 @@ const sankeyDatasets = {
 
     links: [
       // REVENUE → CONSOLIDATED OPERATIONS
-      { source: 0, target: 7, value: 258.602 },   // Student fees
-      { source: 1, target: 7, value: 155.546 },   // Government grants
-      { source: 2, target: 7, value: 25.018 },    // Sales & service
-      { source: 3, target: 7, value: 22.771 },    // Other revenues
-      { source: 4, target: 7, value: 17.930 },    // Interest & investment income
-      { source: 5, target: 7, value: 4.742 },     // Donations
-      { source: 6, target: 7, value: 10.299 },    // Amortization of deferred capital contributions
+      { source: 0, target: 7, value: 258.602 },
+      { source: 1, target: 7, value: 155.546 },
+      { source: 2, target: 7, value: 25.018 },
+      { source: 3, target: 7, value: 22.771 },
+      { source: 4, target: 7, value: 17.930 },
+      { source: 5, target: 7, value: 4.742 },
+      { source: 6, target: 7, value: 10.299 },
 
       // CONSOLIDATED OPERATIONS → EXPENSES
-      { source: 7, target: 8, value: 246.609 },   // Salaries
-      { source: 7, target: 9, value: 29.715 },    // Benefits
-      { source: 7, target: 10, value: 34.226 },   // Employee future benefits
-      { source: 7, target: 11, value: 60.306 },   // Operating costs
-      { source: 7, target: 12, value: 32.550 },   // Scholarships & bursaries
-      { source: 7, target: 13, value: 26.737 },   // Taxes, utilities & rent
-      { source: 7, target: 14, value: 8.909 },    // Interest expense
-      { source: 7, target: 15, value: 7.707 },    // Cost of goods sold
-      { source: 7, target: 16, value: 29.015 },   // Amortization of capital assets
+      { source: 7, target: 8, value: 246.609 },
+      { source: 7, target: 9, value: 29.715 },
+      { source: 7, target: 10, value: 34.226 },
+      { source: 7, target: 11, value: 60.306 },
+      { source: 7, target: 12, value: 32.550 },
+      { source: 7, target: 13, value: 26.737 },
+      { source: 7, target: 14, value: 8.909 },
+      { source: 7, target: 15, value: 7.707 },
+      { source: 7, target: 16, value: 29.015 },
 
       // CONSOLIDATED OPERATIONS → ANNUAL SURPLUS
-      { source: 7, target: 17, value: 19.134 }    // Excess of revenue over expenses
+      { source: 7, target: 17, value: 19.134 }
+    ]
+  },
+
+  // ====================== ATLANTIC SCHOOL OF THEOLOGY ======================
+  [Institutions.AST]: {
+    name: "Atlantic School of Theology",
+    fiscalYear: "Year ended March 31, 2026 (Audited Financial Statements)",
+
+    nodes: [
+      // Revenues (0–9)
+      "Province of Nova Scotia",                   //0
+      "Assessment",                                //1
+      "Tuition",                                   //2
+      "Investment Income",                         //3
+      "Residence Rental",                          //4
+      "Rental Income",                             //5
+      "Annual Fund",                               //6
+      "United Church of Canada",                   //7
+      "Miscellaneous",                             //8
+      "Graduation Fee",                            //9
+
+      // Consolidated Hub (10)
+      "Consolidated Operations",                   //10
+
+      // Expenses (11–16)
+      "Academic Program",                          //11
+      "Physical Plant, Residence & Facilities",    //12
+      "Administration",                            //13
+      "Library",                                   //14
+      "Advancement Office",                        //15
+      "Bursaries"                                  //16
+    ],
+
+    links: [
+      // REVENUE → CONSOLIDATED OPERATIONS
+      { source: 0, target: 10, value: 1.260 },
+      { source: 1, target: 10, value: 0.761 },
+      { source: 2, target: 10, value: 0.477 },
+      { source: 3, target: 10, value: 0.335 },
+      { source: 4, target: 10, value: 0.412 },
+      { source: 5, target: 10, value: 0.166 },
+      { source: 6, target: 10, value: 0.138 },
+      { source: 7, target: 10, value: 0.070 },
+      { source: 8, target: 10, value: 0.051 },
+      { source: 9, target: 10, value: 0.004 },
+
+      // CONSOLIDATED OPERATIONS → EXPENSES
+      { source: 10, target: 11, value: 1.553 },
+      { source: 10, target: 12, value: 0.610 },
+      { source: 10, target: 13, value: 0.675 },
+      { source: 10, target: 14, value: 0.348 },
+      { source: 10, target: 15, value: 0.362 },
+      { source: 10, target: 16, value: 0.237 }
     ]
   }
 
 };   // ← END OF sankeyDatasets (do not touch this)
 
-	
-	
 </script>
 <!-- ==================== END BLOCK 6 ==================== -->
 
@@ -1362,7 +1412,6 @@ const sankeyDatasets = {
 <!-- ====================== END BLOCK 7 ====================== -->
 
 
-
 <!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -1375,6 +1424,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const msvuBox  = document.getElementById("msvu-interpretation");
   const unbBox   = document.getElementById("unb-interpretation");
   const wluBox   = document.getElementById("wlu-interpretation");
+  const astBox   = document.getElementById("ast-interpretation");
 
   // Map HTML button keys to Institutions enum
   const instKeyMap = {
@@ -1383,7 +1433,8 @@ document.addEventListener("DOMContentLoaded", () => {
     kings: Institutions.KINGS,
     msvu:  Institutions.MSVU,
     unb:   Institutions.UNB,
-    wlu:   Institutions.WLU
+    wlu:   Institutions.WLU,
+    ast:   Institutions.AST
   };
 
   // Update institution name in summary
@@ -1403,6 +1454,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (msvuBox)  msvuBox.style.display = "none";
     if (unbBox)   unbBox.style.display = "none";
     if (wluBox)   wluBox.style.display = "none";
+    if (astBox)   astBox.style.display = "none";
 
     // Show the selected institution's box
     if (shortKey === "smu" && smuBox) {
@@ -1423,6 +1475,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (shortKey === "wlu" && wluBox) {
       wluBox.style.display = "block";
+    }
+
+    if (shortKey === "ast" && astBox) {
+      astBox.style.display = "block";
     }
   }
 
