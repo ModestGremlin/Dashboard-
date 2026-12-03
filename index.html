@@ -352,8 +352,9 @@ body {
     <div class="hero-subtitle">
       Comparative analysis of university financial flows
       (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU,
-      Atlantic School of Theology, and UPEI) presented in a clean
-      modern analytics style.
+      Atlantic School of Theology, UPEI, Memorial University, and
+      University of Ottawa)
+      presented in a clean modern analytics style.
     </div>
   </header>
 
@@ -383,16 +384,18 @@ body {
       </div>
 
       <!-- Institution selector -->
-      <div class="control-row">
-        <button class="control-button inst-button active" data-inst="dal">Dalhousie</button>
-        <button class="control-button inst-button" data-inst="smu">Saint Mary’s</button>
-        <button class="control-button inst-button" data-inst="kings">King’s College</button>
-        <button class="control-button inst-button" data-inst="msvu">MSVU</button>
-        <button class="control-button inst-button" data-inst="unb">UNB</button>
-        <button class="control-button inst-button" data-inst="wlu">WLU</button>
-        <button class="control-button inst-button" data-inst="ast">Atlantic School of Theology</button>
-        <button class="control-button inst-button" data-inst="upei">UPEI</button>
-      </div>
+<div class="control-row">
+  <button class="control-button inst-button active" data-inst="dal">Dalhousie</button>
+  <button class="control-button inst-button" data-inst="smu">Saint Mary’s</button>
+  <button class="control-button inst-button" data-inst="kings">King’s College</button>
+  <button class="control-button inst-button" data-inst="msvu">MSVU</button>
+  <button class="control-button inst-button" data-inst="unb">UNB</button>
+  <button class="control-button inst-button" data-inst="wlu">WLU</button>
+  <button class="control-button inst-button" data-inst="ast">Atlantic School of Theology</button>
+  <button class="control-button inst-button" data-inst="upei">UPEI</button>
+  <button class="control-button inst-button" data-inst="mun">Memorial University</button>
+  <button class="control-button inst-button" data-inst="uottawa">University of Ottawa</button>
+</div>
 
       <!-- Chart display controls -->
       <div class="control-row">
@@ -619,7 +622,7 @@ body {
       for 2025–2026.</em></p>
     </div>
 
-    <!-- WILFRID LAURIER UNIVERSITY -->
+   <!-- WILFRID LAURIER UNIVERSITY -->
     <div id="wlu-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
       <h2>Wilfrid Laurier University – Interpretation Notes</h2>
 
@@ -662,11 +665,69 @@ body {
 
       <p>
          UPEI reported $244.5 million in revenue and $231.9 million in expenditures
-  in 2025–26, producing a surplus of $12.7 million before inter-fund transfers.
-  Its finances are divided across five funds: Operating, Research,
-  Post-retirement Benefits, Capital Assets, and Endowment. The Post-retirement
-  Benefits Fund recorded a deficit, while the Operating and Research Funds
-  recorded surpluses. Inter-fund transfers are reported separately in Note 18.
+         in 2025–26, producing a surplus of $12.7 million before inter-fund transfers.
+         Its finances are divided across five funds: Operating, Research,
+         Post-retirement Benefits, Capital Assets, and Endowment. The Post-retirement
+         Benefits Fund recorded a deficit, while the Operating and Research Funds
+         recorded surpluses. Inter-fund transfers are reported separately in Note 18.
+      </p>
+    </div>
+
+    <!-- MEMORIAL UNIVERSITY -->
+    <div id="mun-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+      <h2>Memorial University – Interpretation Notes</h2>
+
+      <div class="card-subtitle">
+        Based on the <em>Consolidated Financial Statements for the Year Ended March 31, 2026</em>.
+      </div>
+
+      <p><strong>Revenue concentration.</strong> Memorial reported approximately
+      <strong>$729.8M in total revenue</strong>. Government grants were the largest source
+      at <strong>$448.0M</strong>, while student fees contributed
+      <strong>$117.3M</strong>. Together, these sources represented approximately 77% of
+      total reported revenue.</p>
+
+      <p><strong>Personnel costs dominate expenditure.</strong> Salaries and employee
+      benefits totalled <strong>$467.0M</strong>, making them the largest expense category
+      and accounting for approximately 66% of total expenses.</p>
+
+      <p><strong>Other major expenses.</strong> Memorial also reported $56.5M in
+      amortization of tangible capital assets, $49.7M in scholarships, bursaries and awards,
+      and $36.9M in utilities.</p>
+
+      <p><strong>Annual surplus.</strong> Memorial recorded an excess of revenue over
+      expenses of <strong>$18.4M</strong>, with revenue of $729.8M exceeding expenses of
+      $711.4M. This is the consolidated annual result, not necessarily an amount freely
+      available for discretionary spending.</p>
+
+      <p><strong>Fund-level reporting.</strong> The statements also include supplementary
+      schedules showing financial results by fund. These schedules are explicitly labelled
+      unaudited and should be distinguished from the audited consolidated statements.</p>
+
+      <p><em>Overall, Memorial's financial profile is characterized by substantial
+      government funding, a high concentration of expenditure in salaries and employee
+      benefits, and a positive annual surplus.</em></p>
+    </div>
+
+    <!-- UNIVERSITY OF OTTAWA -->
+    <div id="uottawa-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+      <h2>University of Ottawa – Interpretation Notes</h2>
+
+      <div class="card-subtitle">
+        Based on the <em>Consolidated Financial Statements for the Year Ended April 30, 2026</em>.
+      </div>
+
+      <p>
+        The University of Ottawa's audited consolidated financial statements
+        provide a breakdown of institutional revenue and expenditure categories.
+        These will be used to distinguish its principal sources of revenue,
+        major operating costs, and reported annual financial result.
+      </p>
+
+      <p>
+        The Sankey will use the consolidated figures and categories reported
+        in the statements. No unsupported fund-level allocations or transfers
+        will be inferred.
       </p>
     </div>
 
@@ -730,6 +791,14 @@ body {
         <em>2025–2026 Operating Budget.</em> Fredericton & Saint John: UNB, 2025.<br>
         <a href="unb-operating-budget-2025-26.pdf" target="_blank" rel="noopener">View PDF</a><br>
         <span class="ref-note">Source for UNB’s revenue and expenditure structure and approved operating budget.</span>
+      </p>
+
+      <p>
+        <strong>University of Ottawa.</strong><br>
+        <em>Consolidated Financial Statements for the Year Ended April 30, 2026.</em>
+        Ottawa: University of Ottawa, 2026.<br>
+        <a href="https://www.uottawa.ca/about-us/financial-statements" target="_blank" rel="noopener">View Official Financial Statements</a><br>
+        <span class="ref-note">Source for the University of Ottawa’s consolidated revenue and expenditure categories.</span>
       </p>
 
       <!-- END PRIMARY SOURCES -->
@@ -830,7 +899,9 @@ const Institutions = {
   UNB: "unb",
   WLU: "wlu",
   AST: "ast",
-  UPEI: "upei"
+  UPEI: "upei",
+  MUN: "mun",
+  UOTTAWA: "uottawa"
 };
 
 let currentInstitution = Institutions.DAL;
@@ -1230,6 +1301,76 @@ const sankeyDatasets = {
     ]
   },   // ← IMPORTANT: comma after MSVU block
 
+// ====================== UNIVERSITY OF OTTAWA ======================
+  [Institutions.UOTTAWA]: {
+    name: "University of Ottawa",
+    fiscalYear: "Year ended April 30, 2026 (Audited Consolidated Financial Statements)",
+    currencyNote: "All amounts in millions of Canadian dollars (University of Ottawa Consolidated Financial Statements 2026).",
+
+    nodes: [
+      // Revenue sources (0–7)
+      "Tuition & Other Fees",                       //0
+      "Operating Grants",                           //1
+      "Restricted Grants & Contracts",              //2
+      "Sale of Goods & Services",                   //3
+      "Student Housing",                            //4
+      "Donations",                                  //5
+      "Investment Income",                          //6
+      "Other Revenue",                              //7
+
+      // Consolidated Hub (8)
+      "Consolidated Operations",                    //8
+
+      // Expenses (9–18)
+      "Salaries & Employee Benefits",               //9
+      "Scholarships & Financial Aid",               //10
+      "General Office Materials & Supplies",        //11
+      "Repairs, Maintenance, Utilities & Taxes",    //12
+      "Contractual Services & Professional Fees",  //13
+      "Inter-institutional Research Agreements",    //14
+      "Travel",                                     //15
+      "Interest & Bank Fees",                       //16
+      "Amortization of Capital Assets",             //17
+      "Other Expenses",                             //18
+
+      // Financial result and adjustment (19–21)
+      "Excess Before Investment Fair Value Change", //19
+      "Decrease in Fair Value of Investments",      //20
+      "Annual Surplus",                             //21
+    ],
+
+    links: [
+      // REVENUE → CONSOLIDATED OPERATIONS
+      { source: 0, target: 8, value: 684.059 },
+      { source: 1, target: 8, value: 385.188 },
+      { source: 2, target: 8, value: 311.202 },
+      { source: 3, target: 8, value: 31.488 },
+      { source: 4, target: 8, value: 32.531 },
+      { source: 5, target: 8, value: 18.359 },
+      { source: 6, target: 8, value: 115.402 },
+      { source: 7, target: 8, value: 43.008 },
+
+      // CONSOLIDATED OPERATIONS → EXPENSES
+      { source: 8, target: 9, value: 879.001 },
+      { source: 8, target: 10, value: 216.217 },
+      { source: 8, target: 11, value: 82.507 },
+      { source: 8, target: 12, value: 64.080 },
+      { source: 8, target: 13, value: 97.906 },
+      { source: 8, target: 14, value: 50.328 },
+      { source: 8, target: 15, value: 23.455 },
+      { source: 8, target: 16, value: 25.857 },
+      { source: 8, target: 17, value: 79.778 },
+      { source: 8, target: 18, value: 32.079 },
+
+      // EXCESS BEFORE FAIR VALUE CHANGE
+      { source: 8, target: 19, value: 70.029 },
+
+      // FAIR VALUE ADJUSTMENT → FINAL ANNUAL SURPLUS
+      { source: 19, target: 20, value: 13.498 },
+      { source: 19, target: 21, value: 56.531 }
+    ]
+  },
+
 
      // ====================== UNIVERSITY OF NEW BRUNSWICK ======================
   [Institutions.UNB]: {
@@ -1310,6 +1451,65 @@ const sankeyDatasets = {
 
       // Capital fund
       { source: 11, target: 24, value: 19.009 }
+    ]
+  },
+  // ====================== MEMORIAL UNIVERSITY ======================
+  [Institutions.MUN]: {
+    name: "Memorial University",
+    fiscalYear: "Year ended March 31, 2026",
+    currencyNote: "All amounts in millions of dollars (Memorial University Consolidated Financial Statements 2026; fund schedules unaudited).",
+
+    nodes: [
+      // Revenue (0–4)
+      "Operating Fund Revenue",                    //0
+      "Ancillary Fund Revenue",                    //1
+      "Plant Fund Revenue",                        //2
+      "Sponsored Research Fund Revenue",           //3
+      "Special Purpose & Trust Fund Revenue",       //4
+
+      // Funds (5–9)
+      "Operating Fund",                            //5
+      "Ancillary Fund",                            //6
+      "Plant Fund",                                //7
+      "Sponsored Research Fund",                   //8
+      "Special Purpose & Trust Fund",              //9
+
+      // Fund expenses (10–14)
+      "Operating Fund Expenses",                   //10
+      "Ancillary Fund Expenses",                   //11
+      "Plant Fund Expenses",                       //12
+      "Sponsored Research Fund Expenses",           //13
+      "Special Purpose & Trust Fund Expenses",     //14
+
+      // Annual fund results (15–19)
+      "Operating Fund Surplus",                    //15
+      "Ancillary Fund Deficit",                    //16
+      "Plant Fund Deficit",                        //17
+      "Sponsored Research Fund Deficit",           //18
+      "Special Purpose & Trust Fund Surplus"       //19
+    ],
+
+    links: [
+      // REVENUE → FUNDS
+      { source: 0, target: 5, value: 535.875 },
+      { source: 1, target: 6, value: 20.887 },
+      { source: 2, target: 7, value: 33.617 },
+      { source: 3, target: 8, value: 95.312 },
+      { source: 4, target: 9, value: 44.132 },
+
+      // FUNDS → EXPENSES
+      { source: 5, target: 10, value: 494.648 },
+      { source: 6, target: 11, value: 24.985 },
+      { source: 7, target: 12, value: 64.389 },
+      { source: 8, target: 13, value: 96.633 },
+      { source: 9, target: 14, value: 30.740 },
+
+      // FUND RESULTS BEFORE INTERFUND TRANSFERS
+      { source: 5, target: 15, value: 41.227 },
+      { source: 6, target: 16, value: 4.098 },
+      { source: 7, target: 17, value: 30.772 },
+      { source: 8, target: 18, value: 1.321 },
+      { source: 9, target: 19, value: 13.392 }
     ]
   },
 
@@ -1652,6 +1852,7 @@ const sankeyDatasets = {
 <!-- ====================== END BLOCK 7 ====================== -->
 
 
+
 <!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -1711,6 +1912,20 @@ document.addEventListener("DOMContentLoaded", () => {
       revenue: 244.529534,
       expenses: 231.876340,
       result: 12.653194
+    },
+
+    // Memorial University — 2025–26 audited statements
+    [Institutions.MUN]: {
+      revenue: 729.823,
+      expenses: 711.395,
+      result: 18.428
+    },
+
+    // University of Ottawa — 2025–26 audited statements
+    [Institutions.UOTTAWA]: {
+      revenue: 1621.237,
+      expenses: 1551.208,
+      result: 56.531
     }
   };
 
@@ -1719,7 +1934,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================
 
   const financialYears = {
-    [Institutions.UPEI]: "2025–26 (Audited)"
+    [Institutions.UPEI]: "2025–26 (Audited)",
+    [Institutions.MUN]: "2025–26 (Audited)",
+    [Institutions.UOTTAWA]: "2025–26 (Audited)"
   };
 
   // ============================
@@ -1785,7 +2002,9 @@ document.addEventListener("DOMContentLoaded", () => {
     unb: document.getElementById("unb-interpretation"),
     wlu: document.getElementById("wlu-interpretation"),
     ast: document.getElementById("ast-interpretation"),
-    upei: document.getElementById("upei-interpretation")
+    upei: document.getElementById("upei-interpretation"),
+    mun: document.getElementById("mun-interpretation"),
+    uottawa: document.getElementById("uottawa-interpretation")
   };
 
   function updateInterpretationBoxes(shortKey) {
@@ -1812,7 +2031,9 @@ document.addEventListener("DOMContentLoaded", () => {
     unb: Institutions.UNB,
     wlu: Institutions.WLU,
     ast: Institutions.AST,
-    upei: Institutions.UPEI
+    upei: Institutions.UPEI,
+    mun: Institutions.MUN,
+    uottawa: Institutions.UOTTAWA
   };
 
   // ============================
@@ -1847,7 +2068,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <!-- ================== END BLOCK 8 ================== -->
-
 
 
 
