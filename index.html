@@ -1601,69 +1601,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-<!-- ================== BLOCK 9: HEATMAP MODE TOGGLE ================== -->
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const normalBtn = document.getElementById("btn-normal");
-    const heatBtn = document.getElementById("btn-heat");
 
-    if (!normalBtn || !heatBtn) return;
-
-    function setMode(isHeat) {
-      // heatMode comes from Block 7 (global)
-      heatMode = isHeat;
-
-      // Update button active styles
-      if (isHeat) {
-        heatBtn.classList.add("active");
-        normalBtn.classList.remove("active");
-      } else {
-        normalBtn.classList.add("active");
-        heatBtn.classList.remove("active");
-      }
-
-      // Redraw chart with new color palette
-      drawCurrentInstitution();
-    }
-
-    normalBtn.addEventListener("click", () => setMode(false));
-    heatBtn.addEventListener("click", () => setMode(true));
-  });
-</script>
-<!-- ================== END BLOCK 9 ================== -->
-
-
-
-<!-- ================== BLOCK 4: TAB SWITCHING ENGINE ================== -->
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-
-    const buttons = document.querySelectorAll(".tab-button");
-    const contents = {
-      chart: document.getElementById("tab-chart"),
-      references: document.getElementById("tab-references"),
-      index: document.getElementById("tab-index")
-    };
-
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-
-        // Update button styles
-        buttons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        // Update content visibility
-        Object.keys(contents).forEach(key => {
-          contents[key].classList.toggle("active", key === target);
-        });
-      });
-    });
-
-  });
-</script>
-<!-- ================== END BLOCK 4 ================== -->
-	<!-- ================== BLOCK 9: 3D SANKEY RENDERER ================== -->
+<!-- ================== BLOCK 9: INTERACTIVE 3D SANKEY ================== -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -1675,16 +1614,61 @@ document.addEventListener("DOMContentLoaded", () => {
   const chart3D = document.getElementById("chart-3d");
 
   if (!btn3D || !chart2D || !chart3D || typeof THREE === "undefined") {
-    console.error("3D Sankey setup is missing an element or Three.js.");
+    console.error("3D Sankey: Missing required elements or Three.js.");
     return;
   }
 
+  // ------------------------------
+  // CONFIGURATION
+  // ------------------------------
+
+  const COLORS = {
+    burgundy: 0x8A1B2E,
+    gold: 0xC79A6D,
+    paleGold: 0xE5C9A6,
+    white: 0xffffff,
+    text: "#333333"
+  };
+
   let scene, camera, renderer, graphGroup;
-  let animationFrame;
+  let animationFrame = null;
+  let currentView = "2d";
+
   let isDragging = false;
+  let pointerMoved = false;
   let previousMouse = { x: 0, y: 0 };
 
-  let currentView = "2d";
+  let selectedObject = null;
+  let interactiveObjects = [];
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+
+  // ------------------------------
+  // TOOLTIP
+  // ------------------------------
+
+  const tooltip = document.createElement("div");
+
+  tooltip.style.cssText = `
+    position:absolute;
+    display:none;
+    z-index:20;
+    pointer-events:none;
+    background:#ffffff;
+    color:#333333;
+    border:1px solid #C79A6D;
+    border-radius:8px;
+    padding:10px 13px;
+    font-family:Inter,Arial,sans-serif;
+    font-size:12px;
+    line-height:1.6;
+    box-shadow:0 5px 20px rgba(0,0,0,0.12);
+    max-width:260px;
+  `;
+
+  chart3D.style.position = "relative";
+  chart3D.appendChild(tooltip);
 
   // ------------------------------
   // INITIALIZE THREE.JS
@@ -1695,64 +1679,55 @@ document.addEventListener("DOMContentLoaded", () => {
     if (renderer) return;
 
     scene = new THREE.Scene();
-    scene.background = new THREE.Color("#ffffff");
+    scene.background = new THREE.Color(COLORS.white);
 
     camera = new THREE.PerspectiveCamera(
       45,
-      chart3D.clientWidth / chart3D.clientHeight,
+      Math.max(chart3D.clientWidth, 1) /
+      Math.max(chart3D.clientHeight, 1),
       0.1,
-      1000
+      2000
     );
 
-    camera.position.set(0, 0, 32);
+    renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: false
+    });
 
-    renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(chart3D.clientWidth, chart3D.clientHeight);
 
     chart3D.appendChild(renderer.domElement);
 
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
+    renderer.domElement.style.cursor = "grab";
+    renderer.domElement.style.touchAction = "none";
+
     graphGroup = new THREE.Group();
     scene.add(graphGroup);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
 
-    const light = new THREE.DirectionalLight(0xffffff, 1.2);
-    light.position.set(10, 15, 20);
-    scene.add(light);
+    const mainLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    mainLight.position.set(10, 15, 20);
+    scene.add(mainLight);
 
-    animate();
+    const fillLight = new THREE.DirectionalLight(0xE8D7C4, 0.4);
+    fillLight.position.set(-10, -5, -10);
+    scene.add(fillLight);
 
-    // Mouse rotation
-    renderer.domElement.addEventListener("pointerdown", event => {
-      isDragging = true;
-      previousMouse.x = event.clientX;
-      previousMouse.y = event.clientY;
-      renderer.domElement.setPointerCapture(event.pointerId);
-    });
-
-    renderer.domElement.addEventListener("pointermove", event => {
-      if (!isDragging) return;
-
-      const dx = event.clientX - previousMouse.x;
-      const dy = event.clientY - previousMouse.y;
-
-      graphGroup.rotation.y += dx * 0.006;
-      graphGroup.rotation.x += dy * 0.006;
-
-      previousMouse.x = event.clientX;
-      previousMouse.y = event.clientY;
-    });
-
-    renderer.domElement.addEventListener("pointerup", () => {
-      isDragging = false;
-    });
-
-    renderer.domElement.addEventListener("pointercancel", () => {
-      isDragging = false;
-    });
+    renderer.domElement.addEventListener("pointerdown", onPointerDown);
+    renderer.domElement.addEventListener("pointermove", onPointerMove);
+    renderer.domElement.addEventListener("pointerup", onPointerUp);
+    renderer.domElement.addEventListener("pointercancel", onPointerUp);
+    renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
+    renderer.domElement.addEventListener("click", onCanvasClick);
 
     window.addEventListener("resize", resize3D);
+
+    animate();
   }
 
   // ------------------------------
@@ -1760,6 +1735,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ------------------------------
 
   function animate() {
+
     animationFrame = requestAnimationFrame(animate);
 
     if (renderer && scene && camera) {
@@ -1772,6 +1748,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ------------------------------
 
   function resize3D() {
+
     if (!renderer || !camera) return;
 
     const width = chart3D.clientWidth;
@@ -1786,31 +1763,301 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------
-  // CLEAR PREVIOUS GRAPH
+  // CLEAR OLD GRAPH
   // ------------------------------
 
   function clearGraph() {
+
     if (!graphGroup) return;
 
-    while (graphGroup.children.length) {
-      const object = graphGroup.children[0];
+    graphGroup.traverse(object => {
 
-      graphGroup.remove(object);
-
-      if (object.geometry) object.geometry.dispose();
+      if (object.geometry) {
+        object.geometry.dispose();
+      }
 
       if (object.material) {
-        if (Array.isArray(object.material)) {
-          object.material.forEach(material => material.dispose());
-        } else {
-          object.material.dispose();
-        }
+
+        const materials = Array.isArray(object.material)
+          ? object.material
+          : [object.material];
+
+        materials.forEach(material => {
+
+          if (material.map) material.map.dispose();
+          material.dispose();
+
+        });
       }
-    }
+    });
+
+    graphGroup.clear();
+
+    interactiveObjects = [];
+    selectedObject = null;
+    tooltip.style.display = "none";
   }
 
   // ------------------------------
-  // CREATE 3D GRAPH
+  // CREATE TEXT LABEL
+  // ------------------------------
+
+  function createLabel(text) {
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    canvas.width = 512;
+    canvas.height = 96;
+
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    context.font = "bold 27px Arial";
+    context.fillStyle = COLORS.text;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+
+    let label = text;
+
+    if (label.length > 31) {
+      label = label.substring(0, 29) + "...";
+    }
+
+    context.fillText(label, 256, 48);
+
+    const texture = new THREE.CanvasTexture(canvas);
+
+    const material = new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthTest: false
+    });
+
+    const sprite = new THREE.Sprite(material);
+
+    sprite.scale.set(3.0, 0.56, 1);
+
+    return sprite;
+  }
+
+  // ------------------------------
+  // CREATE PROPORTIONAL FLOW RIBBON
+  // ------------------------------
+
+  function createRibbon(start, end, width, color) {
+
+    const middleX = (start.x + end.x) / 2;
+
+    const curve = new THREE.CatmullRomCurve3([
+      start,
+      new THREE.Vector3(
+        middleX,
+        start.y,
+        0.35
+      ),
+      new THREE.Vector3(
+        middleX,
+        end.y,
+        0.35
+      ),
+      end
+    ]);
+
+    const segments = 32;
+    const vertices = [];
+    const indices = [];
+
+    const points = curve.getPoints(segments);
+
+    for (let i = 0; i <= segments; i++) {
+
+      const point = points[i];
+
+      const tangent = curve.getTangent(
+        i / segments
+      );
+
+      const side = new THREE.Vector3(
+        -tangent.y,
+        tangent.x,
+        0
+      ).normalize();
+
+      vertices.push(
+        point.x + side.x * width / 2,
+        point.y + side.y * width / 2,
+        point.z + 0.02
+      );
+
+      vertices.push(
+        point.x - side.x * width / 2,
+        point.y - side.y * width / 2,
+        point.z + 0.02
+      );
+
+      if (i < segments) {
+
+        const a = i * 2;
+        const b = a + 1;
+        const c = a + 2;
+        const d = a + 3;
+
+        indices.push(a, b, c);
+        indices.push(b, d, c);
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(vertices, 3)
+    );
+
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+
+    const material = new THREE.MeshStandardMaterial({
+      color: color,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.72,
+      roughness: 0.5,
+      metalness: 0.03
+    });
+
+    return new THREE.Mesh(geometry, material);
+  }
+
+  // ------------------------------
+  // CALCULATE GRAPH STRUCTURE
+  // ------------------------------
+
+  function calculateLayout(dataset) {
+
+    const count = dataset.nodes.length;
+
+    const incoming = new Array(count).fill(0);
+    const outgoing = new Array(count).fill(0);
+
+    const validLinks = dataset.links.filter(link =>
+      Number.isInteger(link.source) &&
+      Number.isInteger(link.target) &&
+      link.source >= 0 &&
+      link.target >= 0 &&
+      link.source < count &&
+      link.target < count &&
+      link.source !== link.target &&
+      Number.isFinite(Number(link.value)) &&
+      Number(link.value) > 0
+    );
+
+    validLinks.forEach(link => {
+
+      const value = Number(link.value);
+
+      outgoing[link.source] += value;
+      incoming[link.target] += value;
+    });
+
+    // Determine graph depth from connections.
+
+    const columns = new Array(count).fill(0);
+
+    for (let pass = 0; pass < count; pass++) {
+
+      let changed = false;
+
+      validLinks.forEach(link => {
+
+        const nextColumn = columns[link.source] + 1;
+
+        if (nextColumn > columns[link.target]) {
+          columns[link.target] = nextColumn;
+          changed = true;
+        }
+      });
+
+      if (!changed) break;
+    }
+
+    const maxValue = Math.max(
+      1,
+      ...incoming,
+      ...outgoing
+    );
+
+    // Node height reflects its largest total flow.
+
+    const heights = dataset.nodes.map((name, index) => {
+
+      const total = Math.max(
+        incoming[index],
+        outgoing[index]
+      );
+
+      return Math.max(
+        0.24,
+        (total / maxValue) * 2.6
+      );
+    });
+
+    const maxColumn = Math.max(0, ...columns);
+
+    const columnNodes = Array.from(
+      { length: maxColumn + 1 },
+      () => []
+    );
+
+    columns.forEach((column, index) => {
+      columnNodes[column].push(index);
+    });
+
+    const positions = new Array(count);
+
+    const columnSpacing = 4.8;
+    const nodeGap = 0.48;
+
+    columnNodes.forEach((nodes, column) => {
+
+      const totalHeight = nodes.reduce(
+        (sum, index) => sum + heights[index] + nodeGap,
+        0
+      ) - nodeGap;
+
+      let currentY = totalHeight / 2;
+
+      nodes.forEach(index => {
+
+        const height = heights[index];
+
+        currentY -= height / 2;
+
+        positions[index] = new THREE.Vector3(
+          column * columnSpacing,
+          currentY,
+          0
+        );
+
+        currentY -= height / 2 + nodeGap;
+      });
+    });
+
+    return {
+      incoming,
+      outgoing,
+      validLinks,
+      columns,
+      heights,
+      positions,
+      maxValue,
+      maxColumn,
+      columnNodes
+    };
+  }
+
+  // ------------------------------
+  // DRAW 3D GRAPH
   // ------------------------------
 
   function draw3DSankey() {
@@ -1822,146 +2069,181 @@ document.addEventListener("DOMContentLoaded", () => {
     initialize3D();
     clearGraph();
 
-    const nodeCount = dataset.nodes.length;
-    const linkCount = dataset.links.length;
+    const layout = calculateLayout(dataset);
 
-    if (!nodeCount || !linkCount) return;
+    const {
+      incoming,
+      outgoing,
+      validLinks,
+      heights,
+      positions,
+      maxValue,
+      maxColumn,
+      columnNodes
+    } = layout;
 
-    const maxValue = Math.max(...dataset.links.map(link => link.value || 0));
+    if (!validLinks.length) return;
 
-    // Determine the flow columns from the connections
-    const incoming = new Array(nodeCount).fill(0);
-    const outgoing = new Array(nodeCount).fill(0);
+    // ------------------------------
+    // NODE CONNECTION POSITIONS
+    // ------------------------------
 
-    dataset.links.forEach(link => {
-      outgoing[link.source]++;
-      incoming[link.target]++;
+    const incomingOffsets = new Array(dataset.nodes.length).fill(0);
+    const outgoingOffsets = new Array(dataset.nodes.length).fill(0);
+
+    const nodeWidth = 0.48;
+
+    const outgoingTotals = outgoing;
+    const incomingTotals = incoming;
+
+    // ------------------------------
+    // DRAW FLOW RIBBONS
+    // ------------------------------
+
+    validLinks.forEach(link => {
+
+      const source = link.source;
+      const target = link.target;
+      const value = Number(link.value);
+
+      const sourceHeight = heights[source];
+      const targetHeight = heights[target];
+
+      const sourceFlowWidth =
+        (value / Math.max(outgoingTotals[source], 1)) *
+        sourceHeight;
+
+      const targetFlowWidth =
+        (value / Math.max(incomingTotals[target], 1)) *
+        targetHeight;
+
+      const ribbonWidth = Math.max(
+        0.035,
+        Math.min(sourceFlowWidth, targetFlowWidth)
+      );
+
+      const startY =
+        positions[source].y +
+        sourceHeight / 2 -
+        outgoingOffsets[source] -
+        sourceFlowWidth / 2;
+
+      const endY =
+        positions[target].y +
+        targetHeight / 2 -
+        incomingOffsets[target] -
+        targetFlowWidth / 2;
+
+      const start = new THREE.Vector3(
+        positions[source].x + nodeWidth / 2,
+        startY,
+        0
+      );
+
+      const end = new THREE.Vector3(
+        positions[target].x - nodeWidth / 2,
+        endY,
+        0
+      );
+
+      const ribbon = createRibbon(
+        start,
+        end,
+        ribbonWidth,
+        COLORS.gold
+      );
+
+      ribbon.userData = {
+        type: "link",
+        from: dataset.nodes[source],
+        to: dataset.nodes[target],
+        value: value
+      };
+
+      graphGroup.add(ribbon);
+      interactiveObjects.push(ribbon);
+
+      outgoingOffsets[source] += sourceFlowWidth;
+      incomingOffsets[target] += targetFlowWidth;
     });
 
-    const columns = new Array(nodeCount).fill(0);
+    // ------------------------------
+    // DRAW NODES AND LABELS
+    // ------------------------------
 
-    for (let pass = 0; pass < nodeCount; pass++) {
-      dataset.links.forEach(link => {
-        columns[link.target] = Math.max(
-          columns[link.target],
-          columns[link.source] + 1
-        );
-      });
-    }
-
-    const maxColumn = Math.max(...columns);
-
-    const columnCounts = new Array(maxColumn + 1).fill(0);
-
-    columns.forEach(column => {
-      columnCounts[column]++;
-    });
-
-    const positions = [];
-
-    const spacingX = 18 / Math.max(maxColumn, 1);
-    const spacingY = 1.25;
-
-    // Position each node
     dataset.nodes.forEach((name, index) => {
 
-      const column = columns[index];
-      const positionInColumn = columnCounts[column] - 1;
+      const height = heights[index];
+      const position = positions[index];
 
-      const earlierNodes = columns
-        .slice(0, index)
-        .filter(value => value === column).length;
-
-      const y = (
-        positionInColumn / 2 - earlierNodes
-      ) * spacingY;
-
-      const x = -9 + column * spacingX;
-
-      const z = (index % 3 - 1) * 0.35;
-
-      positions[index] = new THREE.Vector3(x, y, z);
-    });
-
-    // ------------------------------
-    // DRAW FLOW CONNECTIONS
-    // ------------------------------
-
-    dataset.links.forEach(link => {
-
-      const start = positions[link.source];
-      const end = positions[link.target];
-
-      if (!start || !end) return;
-
-      const value = link.value || 0;
-      const thickness = 0.035 + (value / maxValue) * 0.32;
-
-      const curve = new THREE.CatmullRomCurve3([
-        start,
-        new THREE.Vector3(
-          (start.x + end.x) / 2,
-          start.y,
-          (start.z + end.z) / 2 + 0.5
-        ),
-        new THREE.Vector3(
-          (start.x + end.x) / 2,
-          end.y,
-          (start.z + end.z) / 2 + 0.5
-        ),
-        end
-      ]);
-
-      const geometry = new THREE.TubeGeometry(
-        curve,
-        32,
-        thickness,
-        8,
-        false
+      const geometry = new THREE.BoxGeometry(
+        nodeWidth,
+        height,
+        0.72
       );
 
       const material = new THREE.MeshStandardMaterial({
-        color: "#C79A6D",
-        transparent: true,
-        opacity: 0.65,
-        roughness: 0.45,
-        metalness: 0.05
+        color: COLORS.burgundy,
+        roughness: 0.38,
+        metalness: 0.08
       });
 
-      const tube = new THREE.Mesh(geometry, material);
+      const node = new THREE.Mesh(geometry, material);
 
-      graphGroup.add(tube);
+      node.position.copy(position);
+
+      node.userData = {
+        type: "node",
+        name: name,
+        incoming: incoming[index],
+        outgoing: outgoing[index]
+      };
+
+      graphGroup.add(node);
+      interactiveObjects.push(node);
+
+      const label = createLabel(name);
+
+      label.position.set(
+        position.x,
+        position.y + height / 2 + 0.38,
+        0.55
+      );
+
+      graphGroup.add(label);
     });
 
     // ------------------------------
-    // DRAW NODES
+    // CENTER GRAPH
     // ------------------------------
 
-    dataset.nodes.forEach((name, index) => {
+    const graphWidth = maxColumn * 4.8;
 
-      const position = positions[index];
+    graphGroup.position.set(
+      -graphWidth / 2,
+      0,
+      0
+    );
 
-      const geometry = new THREE.BoxGeometry(0.42, 0.42, 0.42);
-
-      const material = new THREE.MeshStandardMaterial({
-        color: "#8A1B2E",
-        roughness: 0.4,
-        metalness: 0.1
-      });
-
-      const cube = new THREE.Mesh(geometry, material);
-
-      cube.position.copy(position);
-
-      graphGroup.add(cube);
-    });
-
-    // Center the graph
     graphGroup.rotation.set(0, 0, 0);
 
-    // Adjust camera to dataset size
-    camera.position.set(0, 0, Math.max(32, maxColumn * 3));
+    const largestColumnHeight = Math.max(
+      1,
+      ...columnNodes.map(nodes =>
+        nodes.reduce(
+          (sum, index) => sum + heights[index] + 0.48,
+          0
+        )
+      )
+    );
 
+    const distance = Math.max(
+      20,
+      graphWidth * 1.15,
+      largestColumnHeight * 1.65
+    );
+
+    camera.position.set(0, 0, distance);
     camera.lookAt(0, 0, 0);
 
     resize3D();
@@ -1969,15 +2251,246 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log(
       "3D Sankey rendered:",
       dataset.name,
-      "Nodes:",
-      nodeCount,
-      "Flows:",
-      linkCount
+      "| Nodes:",
+      dataset.nodes.length,
+      "| Flows:",
+      validLinks.length
     );
   }
 
   // ------------------------------
-  // SWITCH BETWEEN 2D AND 3D
+  // MOUSE ROTATION
+  // ------------------------------
+
+  function onPointerDown(event) {
+
+    isDragging = true;
+    pointerMoved = false;
+
+    previousMouse.x = event.clientX;
+    previousMouse.y = event.clientY;
+
+    renderer.domElement.style.cursor = "grabbing";
+    renderer.domElement.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerMove(event) {
+
+    if (isDragging) {
+
+      const dx = event.clientX - previousMouse.x;
+      const dy = event.clientY - previousMouse.y;
+
+      if (Math.abs(dx) + Math.abs(dy) > 3) {
+        pointerMoved = true;
+      }
+
+      if (pointerMoved) {
+
+        graphGroup.rotation.y += dx * 0.006;
+        graphGroup.rotation.x += dy * 0.006;
+
+        graphGroup.rotation.x = Math.max(
+          -1.1,
+          Math.min(1.1, graphGroup.rotation.x)
+        );
+      }
+
+      previousMouse.x = event.clientX;
+      previousMouse.y = event.clientY;
+
+      return;
+    }
+
+    showHoverInfo(event);
+  }
+
+  function onPointerUp() {
+
+    isDragging = false;
+
+    if (renderer) {
+      renderer.domElement.style.cursor = "grab";
+    }
+  }
+
+  // ------------------------------
+  // ZOOM
+  // ------------------------------
+
+  function onWheel(event) {
+
+    event.preventDefault();
+
+    camera.position.z += event.deltaY * 0.025;
+
+    camera.position.z = Math.max(
+      5,
+      Math.min(100, camera.position.z)
+    );
+  }
+
+  // ------------------------------
+  // HOVER INFORMATION
+  // ------------------------------
+
+  function showHoverInfo(event) {
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(pointer, camera);
+
+    const hits = raycaster.intersectObjects(
+      interactiveObjects,
+      false
+    );
+
+    if (!hits.length) {
+
+      tooltip.style.display = "none";
+      return;
+    }
+
+    const object = hits[0].object;
+    const info = object.userData;
+
+    if (!info) return;
+
+    if (info.type === "link") {
+
+      tooltip.innerHTML = `
+        <strong>${escapeHTML(info.from)} → ${escapeHTML(info.to)}</strong>
+        <br>
+        Financial flow: <strong>$${info.value.toLocaleString("en-CA", {
+          maximumFractionDigits: 2
+        })}M</strong>
+      `;
+
+    } else {
+
+      tooltip.innerHTML = `
+        <strong>${escapeHTML(info.name)}</strong>
+        <br>
+        Incoming: $${info.incoming.toLocaleString("en-CA", {
+          maximumFractionDigits: 2
+        })}M
+        <br>
+        Outgoing: $${info.outgoing.toLocaleString("en-CA", {
+          maximumFractionDigits: 2
+        })}M
+      `;
+    }
+
+    tooltip.style.display = "block";
+
+    tooltip.style.left = Math.min(
+      event.clientX - rect.left + 12,
+      rect.width - 270
+    ) + "px";
+
+    tooltip.style.top = Math.max(
+      5,
+      event.clientY - rect.top + 12
+    ) + "px";
+  }
+
+  function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
+  }
+
+  // ------------------------------
+  // CLICK TO HIGHLIGHT
+  // ------------------------------
+
+  function onCanvasClick(event) {
+
+    if (pointerMoved) return;
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(pointer, camera);
+
+    const hits = raycaster.intersectObjects(
+      interactiveObjects,
+      false
+    );
+
+    if (!hits.length) {
+      resetHighlight();
+      return;
+    }
+
+    const selected = hits[0].object;
+    const info = selected.userData;
+
+    if (!info) return;
+
+    selectedObject = selected;
+
+    interactiveObjects.forEach(object => {
+
+      const data = object.userData;
+
+      let connected = object === selected;
+
+      if (info.type === "node") {
+
+        connected =
+          connected ||
+          (
+            data.type === "link" &&
+            (
+              data.from === info.name ||
+              data.to === info.name
+            )
+          );
+      }
+
+      if (info.type === "link") {
+
+        connected =
+          connected ||
+          (
+            data.type === "node" &&
+            (
+              data.name === info.from ||
+              data.name === info.to
+            )
+          );
+      }
+
+      object.material.transparent = true;
+      object.material.opacity = connected ? 1 : 0.12;
+    });
+  }
+
+  function resetHighlight() {
+
+    selectedObject = null;
+
+    interactiveObjects.forEach(object => {
+
+      object.material.opacity =
+        object.userData.type === "link" ? 0.72 : 1;
+
+    });
+  }
+
+  // ------------------------------
+  // VIEW SWITCHING
   // ------------------------------
 
   function show2D() {
@@ -1991,6 +2504,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnNormal) btnNormal.classList.toggle("active", !heatMode);
     if (btnHeat) btnHeat.classList.toggle("active", heatMode);
+
+    tooltip.style.display = "none";
 
     drawCurrentInstitution();
   }
@@ -2036,10 +2551,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const originalSetInstitution = window.setInstitution;
 
-  // The original function is declared as a global function in your
-  // existing Block 7. This wrapper keeps both views synchronized.
   if (typeof originalSetInstitution === "function") {
+
     window.setInstitution = function(instKey) {
+
       originalSetInstitution(instKey);
 
       if (currentView === "3d") {
@@ -2048,6 +2563,9 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
+  console.log("Interactive 3D Sankey engine loaded.");
+
 });
 </script>
 <!-- ================== END BLOCK 9 ================== -->
+
