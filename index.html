@@ -1,338 +1,385 @@
-<!-- ================== BLOCK 1: FOUNDATION ================== -->
+
+<!-- =========================================================
+     BLOCK 1 — DOCUMENT FOUNDATION
+     ========================================================= -->
+
 <!DOCTYPE html>
 <html lang="en">
-<head> 
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Financial Flow Dashboard</title>
 
-  <!-- Fonts: Premium Real Estate Look -->
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Google Charts Loader -->
-  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-
-  <!-- Three.js 3D Graphics Library -->
+  <!-- Chart libraries -->
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
+<!-- =========================================================
+     BLOCK 2 — GLOBAL STYLES
+     Add all general design changes in this block.
+     ========================================================= -->
 
-
-
-<!-- ================== BLOCK 2: GLOBAL THEME (MODERN WHITE + BURGUNDY) ================== -->
 <style>
-  :root {
-    --white: #FAFAF8;
-    --card-white: #FFFFFF;
+:root {
+  --white: #FAFAF8;
+  --card-white: #FFFFFF;
+  --burgundy: #8A1B2E;
+  --burgundy-light: #A54256;
+  --gold: #D9C39A;
+  --text-dark: #1A1A1A;
+  --text-muted: #6D6D6D;
+  --radius: 14px;
+  --shadow-soft: 0 8px 24px rgba(0,0,0,.06);
+}
 
-    --burgundy: #8A1B2E;
-    --burgundy-light: #A54256;
+/* Base */
 
-    --gold: #D9C39A;
+* {
+  box-sizing: border-box;
+}
 
-    --text-dark: #1A1A1A;
-    --text-muted: #6D6D6D;
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 
-    --radius: 14px;
-    --shadow-soft: 0 8px 24px rgba(0,0,0,0.06);
-  }
+.page-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
 
-  /* ================== BASE PAGE ================== */
+/* Header */
 
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--white);
-    color: var(--text-dark);
-    font-family: 'Inter', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
+.hero-title {
+  margin-bottom: 6px;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+}
 
-  .page-wrapper {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 28px 16px 60px;
-  }
+.hero-subtitle {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: center;
+}
 
-  /* ================== HERO SECTION ================== */
+/* Main navigation */
 
-  .hero-logo {
-    width: 120px;
-    height: auto;
-    display: block;
-    margin: 0 auto 18px;
-  }
+#tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
 
+.tab-button,
+.control-button {
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--burgundy);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: .18s ease;
+}
+
+.tab-button {
+  padding: 8px 22px;
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+
+.tab-button:hover,
+.control-button:hover {
+  border-color: var(--burgundy-light);
+  background: var(--burgundy-light);
+  color: white;
+}
+
+.tab-button.active,
+.control-button.active {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+  color: white;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Cards */
+
+.card {
+  margin-bottom: 24px;
+  padding: 20px 24px 28px;
+  border: 1px solid #EFEFEA;
+  border-radius: var(--radius);
+  background: var(--card-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-title {
+  margin-bottom: 4px;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.card-subtitle {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Chart */
+
+#sankey-container {
+  width: 100%;
+  min-height: 2400px;
+  margin-bottom: 20px;
+  overflow: visible;
+  border: 1px solid #E7E7E2;
+  border-radius: var(--radius);
+  background: white;
+}
+
+#sankey {
+  width: 100%;
+  height: 100%;
+  min-height: 2400px;
+}
+
+#chart-3d {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 650px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border: 1px solid #E7E7E2;
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: var(--shadow-soft);
+}
+
+#chart-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Controls */
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.control-button {
+  padding: 6px 16px;
+  font-size: 12px;
+  letter-spacing: .05em;
+}
+
+/* Summary */
+
+#summary-box {
+  padding: 16px 20px;
+  border: 1px solid #E7DCC5;
+  border-radius: var(--radius);
+  background: #FFFCF7;
+}
+
+#summary-box h2 {
+  margin: 0 0 12px;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dotted #DDD4C3;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.summary-value {
+  color: var(--burgundy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary-note,
+.ref-note {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* References and index */
+
+#ref-box,
+#index-box {
+  padding: 26px 24px;
+  border: 1px solid #EFEFEA;
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: var(--shadow-soft);
+}
+
+#ref-box h2,
+#index-box h2 {
+  margin: 0 0 16px;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+}
+
+#ref-box h3,
+#index-box h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+}
+
+#ref-box p,
+#index-box p,
+#ref-box li,
+#index-box li {
+  color: var(--text-dark);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+#ref-box a,
+#index-box a {
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+#ref-box a:hover,
+#index-box a:hover {
+  color: var(--burgundy-light);
+}
+
+.ref-note {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
   .hero-title {
-    text-align: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 600;
-    color: var(--burgundy);
-    margin-bottom: 6px;
+    font-size: 26px;
   }
-
-  .hero-subtitle {
-    text-align: center;
-    font-size: 15px;
-    color: var(--text-muted);
-    max-width: 700px;
-    margin: 0 auto 30px;
-    line-height: 1.55;
-  }
-
-  /* ================== TAB BAR ================== */
 
   #tabs {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 24px;
+    flex-wrap: wrap;
   }
 
-  .tab-button {
-    border: 1px solid var(--gold);
-    border-radius: 999px;
-    background: transparent;
-    padding: 8px 22px;
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    color: var(--burgundy);
-    transition: all 0.18s ease;
+  .control-row {
+    gap: 6px;
   }
 
-  .tab-button:hover {
-    background: var(--burgundy-light);
-    color: #fff;
-    border-color: var(--burgundy-light);
-  }
-
-  .tab-button.active {
-    background: var(--burgundy);
-    color: #fff;
-    border-color: var(--burgundy);
-    box-shadow: 0 6px 16px rgba(138, 27, 46, 0.25);
-  }
-
-  /* ================== TAB CONTENT ================== */
-
-  .tab-content {
-    display: none;
-  }
-
-  .tab-content.active {
-    display: block;
-  }
-
-  /* ================== CARDS ================== */
-
-  .card {
-    background: var(--card-white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-soft);
-    padding: 20px 24px 28px;
-    margin-bottom: 24px;
-    border: 1px solid #EFEFEA;
-  }
-
-  .card-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--burgundy);
-    margin-bottom: 4px;
-  }
-
-  .card-subtitle {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin-bottom: 16px;
-  }
-
-  /* ================== CHART AREA ================== */
-
-  #sankey-container {
-    width: 100%;
-    height: auto;
-    min-height: 2400px;
-    border-radius: var(--radius);
-    border: 1px solid #E7E7E2;
-    background: #FFFFFF;
-    overflow: visible;
-    margin-bottom: 20px;
-  }
-
+  #sankey-container,
   #sankey {
-    width: 100%;
-    height: 100%;
-    min-height: 2400px;
+    min-height: 1400px;
   }
-
-  /* ================== 3D SANKEY AREA ================== */
 
   #chart-3d {
-    display: none;
-    width: 100%;
-    height: 650px;
-    background: #FFFFFF;
-    border: 1px solid #E7E7E2;
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow-soft);
-    position: relative;
+    height: 500px;
   }
 
-  #chart-3d canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* ================== SUMMARY BOX ================== */
-
-  #summary-box {
-    background: #FFFCF7;
-    padding: 16px 20px;
-    border-radius: var(--radius);
-    border: 1px solid #E7DCC5;
-  }
-
-  #summary-box h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 16px;
-    color: var(--burgundy);
-    margin: 0 0 12px;
+  .card {
+    padding: 18px 16px 22px;
   }
 
   .summary-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 6px 0;
-    border-bottom: 1px dotted #DDD4C3;
+    align-items: flex-start;
   }
-
-  .summary-row:last-child {
-    border-bottom: none;
-  }
-
-  .summary-label {
-    color: var(--text-muted);
-    font-size: 13px;
-  }
-
-  .summary-value {
-    font-weight: 600;
-    font-size: 13px;
-    color: var(--burgundy);
-  }
-
-  /* ================== CONTROL BUTTONS ================== */
-
-  .control-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .control-button {
-    border: 1px solid var(--gold);
-    background: transparent;
-    color: var(--burgundy);
-    border-radius: 999px;
-    padding: 6px 16px;
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.18s ease;
-  }
-
-  .control-button:hover {
-    background: var(--burgundy-light);
-    color: #fff;
-  }
-
-  .control-button.active {
-    background: var(--burgundy);
-    color: #fff;
-    border-color: var(--burgundy);
-  }
-
-  /* ================== REFERENCES & INDEX ================== */
-
-  #ref-box, #index-box {
-    background: var(--card-white);
-    padding: 26px 24px;
-    border-radius: var(--radius);
-    border: 1px solid #EFEFEA;
-    box-shadow: var(--shadow-soft);
-  }
-
-  #ref-box h2, #index-box h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--burgundy);
-    margin: 0 0 12px;
-  }
-
-  #ref-box p, #index-box p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--text-dark);
-  }
-
-  /* ================== RESPONSIVE ================== */
-
-  @media (max-width: 768px) {
-    .hero-title {
-      font-size: 26px;
-    }
-
-    #sankey-container,
-    #sankey {
-      min-height: 1400px;
-    }
-
-    #chart-3d {
-      height: 500px;
-    }
-  }
+}
 </style>
-<!-- ================== END BLOCK 2 ================== -->
+</head>
 
-<!-- ================== BLOCK 3: HERO HEADER + TABS (CLEAN VERSION) ================== -->
+<body>
+
+<!-- =========================================================
+     BLOCK 3 — PAGE HEADER AND MAIN NAVIGATION
+     ========================================================= -->
+
 <div class="page-wrapper">
 
-  <!-- Hero Header -->
-  <div class="hero-title">Financial Flow Dashboard</div>
+  <header class="dashboard-header">
+    <div class="hero-title">Financial Flow Dashboard</div>
 
-  <div class="hero-subtitle">
-    Comparative analysis of university financial flows (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU, and Atlantic School of Theology)
-    presented in a clean modern analytics style.
-  </div>
+    <div class="hero-subtitle">
+      Comparative analysis of university financial flows
+      (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU,
+      and Atlantic School of Theology) presented in a clean
+      modern analytics style.
+    </div>
+  </header>
 
-  <!-- TAB BAR -->
-  <div id="tabs">
+  <!-- Main tabs -->
+  <nav id="tabs">
     <button class="tab-button active" data-tab="chart">Chart</button>
     <button class="tab-button" data-tab="references">References</button>
     <button class="tab-button" data-tab="index">Index</button>
-  </div>
+  </nav>
 
-  <!-- TAB: CHART -->
-  <div id="tab-chart" class="tab-content active">
+<!-- =========================================================
+     BLOCK 4 — CHART TAB AND UNIVERSITY INTERPRETATIONS
 
-    <!-- MAIN SANKEY CARD -->
+     Add new university interpretation boxes in this block.
+     Keep their IDs matched to the institution selector.
+     ========================================================= -->
+
+  <section id="tab-chart" class="tab-content active">
+
     <div class="card">
+
       <div class="card-title">University Financial Flow – Sankey View</div>
+
       <div class="card-subtitle">
-        This view will show how revenues and transfers move through funds and expenses
-        for Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU, and Atlantic School of Theology.
+        This view shows how revenues and transfers move through
+        funds and expenses for the selected institution.
       </div>
 
       <!-- Institution selector -->
@@ -346,459 +393,416 @@
         <button class="control-button inst-button" data-inst="ast">Atlantic School of Theology</button>
       </div>
 
-          <!-- Mode controls -->
+      <!-- Chart display controls -->
       <div class="control-row">
         <button id="btn-normal" class="control-button active">Normal Mode</button>
         <button id="btn-heat" class="control-button">Heatmap Mode</button>
         <button id="btn-3d" class="control-button">3D View</button>
       </div>
 
-            <!-- 2D Sankey Chart -->
+      <!-- Chart containers -->
       <div id="sankey-container">
         <div id="sankey"></div>
       </div>
 
-      <!-- 3D Sankey Chart -->
       <div id="chart-3d"></div>
 
-      <!-- Summary box -->
-    <div id="summary-box">
-  <h2>Overview</h2>
-
-  <div class="summary-row">
-    <div class="summary-label">Primary Institution</div>
-    <div class="summary-value" id="summary-primary">Dalhousie University</div>
-  </div>
-
-  <div class="summary-row">
-    <div class="summary-label">Fiscal Year</div>
-    <div class="summary-value" id="summary-year">2024–25</div>
-  </div>
-
-  <div class="summary-row">
-    <div class="summary-label">Total Revenue</div>
-    <div class="summary-value" id="summary-revenue">$967.0M</div>
-  </div>
-
-  <div class="summary-row">
-    <div class="summary-label">Total Expenses</div>
-    <div class="summary-value" id="summary-expenses">$912.1M</div>
-  </div>
-
-  <div class="summary-row">
-    <div class="summary-label">Reported Surplus / Deficit</div>
-    <div class="summary-value" id="summary-result">$54.9M surplus</div>
-  </div>
-
-  <div class="summary-row">
-    <div class="summary-label">Surplus Margin</div>
-    <div class="summary-value" id="summary-margin">5.7%</div>
-  </div>
-
-  <p class="summary-note">
-    Source: Audited financial statements. All amounts in Canadian dollars.
-    Reported annual results may include accounting adjustments.
-  </p>
-</div>
-
-    <!-- ======================== SMU INTERPRETATION BOX (CHART TAB) ======================== -->
-<div id="smu-interpretation" class="card" style="display:none; margin-top:20px;">
-  <div class="card-title">Saint Mary’s University – Interpretation Notes</div>
-  <div class="card-subtitle">
-    Based on the <em>Annual Financial Report for the year ended March 31, 2025</em>.
-  </div>
-
-  <!-- SMU content unchanged -->
-  <p><strong>Scale relative to Dalhousie.</strong> Saint Mary’s operates on a much smaller
-    financial scale. In 2025 it reported roughly <strong>$164.2M in revenues</strong> and
-    <strong>$178.5M in expenses</strong>, compared to Dalhousie’s billion-dollar flows.
-    As a result, a few major flows visually dominate the SMU Sankey.</p>
-
-  <p><strong>Concentration of revenue.</strong> Student Fees contribute
-    <strong>$81.521M</strong>, while Provincial Operating Grants add
-    <strong>$38.188M</strong>. Research and other restricted revenues are much smaller,
-    which is why many left-hand flows appear thin.</p>
-
-  <p><strong>Fund accounting structure.</strong> SMU allocates money through six funds:
-    Operating, Capital, Research, Trust, Specific Purpose, and Endowment. This fund-based
-    structure fragments flows compared with Dalhousie’s unified “all funds” view.</p>
-
-  <p><strong>Dominance of operating salaries.</strong> Operating Fund salaries and benefits
-    total <strong>$101.624M</strong>, more than 70% of operating expenditures.</p>
-
-  <p><strong>Restricted funds appear as thin streams.</strong> Research, Trust, Specific Purpose,
-    and Endowment payouts are small compared with operating salaries.</p>
-
-  <p><strong>Capital activity.</strong> Capital Fund expenditures of
-    <strong>$11.594M</strong> mainly reflect amortization and debt service.</p>
-
-  <p><em>Overall, the shape of the flows reflects each university’s internal fund structure. The diagram is accurately showing those differences</em></p>
-</div>
-<!-- ====================== END SMU INTERPRETATION BOX ====================== -->
-
-<!-- ======================== KING'S INTERPRETATION BOX (CHART TAB) ======================== -->
-<div id="kings-interpretation-chart" class="card" style="display:none; margin-top:20px;">
-  <div class="card-title">University of King’s College – Interpretation Notes</div>
-  <div class="card-subtitle">
-    Based on the <em>Financial Statements for the Year Ended March 31, 2024</em>.
-  </div>
-
-  <!-- King's content unchanged -->
-  <p>
-  The King’s Sankey reflects a <strong>strict fund-accounting structure</strong>, where Operating,
-  Externally Restricted, Endowment, and Capital Funds remain legally separate (Statement of Financial
-  Position, p. 4). This separation explains why the flows divide into parallel vertical lanes rather
-  than merging into a single unified stream.
-</p>
-
-<p>
-  Relative to its size, King’s depends heavily on <strong>restricted and endowed revenue</strong>. Grants, donor
-  gifts, and USS Conference income often bypass the Operating Fund entirely and flow straight into
-  the Externally Restricted Fund (Statement of Operations by Fund, pp. 6–7). In the Sankey, these appear
-  as the distinctive <strong>diagonal jumps</strong> that skip the operating corridor.
-</p>
-
-<p>
-  Restricted funds then disperse into <strong>many small, targeted initiatives</strong>—scholarships, athletics,
-  equity programming, library enhancements, and advancement activities (Notes, pp. 10–12). These appear
-  as thin branches on the right side of the diagram, reflecting the legally narrow purposes of these
-  revenues.
-</p>
-
-<p>
-  The <strong>Endowment Fund</strong> plays an outsized role despite its modest size: annual payouts of roughly
-  <strong>$0.524M</strong> (Statement of Changes in Net Assets, p. 8) flow almost entirely into scholarships and
-  bursaries, which is why its stream connects directly to student financial aid.
-</p>
-
-<p>
-  The <strong>Capital Fund</strong> is driven mainly by amortization of deferred capital contributions
-  (about <strong>$0.434M</strong>, p. 7), creating a stable but narrow flow. This reflects maintenance of existing
-  infrastructure rather than new expansion.
-</p>
-
-<p>
-  <em>Together, these patterns show a university where restricted and endowed funds quietly carry much of
-  the institutional weight—producing a Sankey that is less a single river and more a set of carefully
-  separated tributaries, each with its own purpose and legal constraints.</em>
-</p>
-
-</div>
-<!-- ====================== END KING'S INTERPRETATION BOX ====================== -->
-
-<!-- ======================== MSVU INTERPRETATION BOX (CHART TAB) ======================== -->
-<div id="msvu-interpretation" class="card" style="display:none; margin-top:20px;">
-  <div class="card-title">Mount Saint Vincent University – Interpretation Notes</div>
-  <div class="card-subtitle">
-    Based on the <em>Financial Statements for the Year Ended March 31, 2025</em>.
-  </div>
-
-  <p>
-  MSVU’s Sankey reflects the profile of a <strong>small, teaching focused university</strong>—lean,
-  concentrated, and highly sensitive to enrollment swings. (Expected) With total revenues of 
-  <strong>$68.7M</strong> (p. 12), the institution operates at a scale far below SMU or Dalhousie,
-  which naturally produces a tighter, more compact flow structure.
-</p>
-
-<p>
-  <strong>Tuition</strong> is the dominant revenue source, generating <strong>$31.2M</strong> (p. 12).
-  The enrollment declines recorded in 2025—<strong>−9.6% undergraduate</strong> and 
-  <strong>−5.6% international</strong> (pp. 2–3)—translate directly into operating pressure, and the
-  Sankey visualizes this as a heavy left-side reliance on student fees.
-</p>
-
-<p>
-  Within the Operating Fund, flows narrow quickly toward <strong>Salaries & Benefits</strong>, which
-  absorb more than 70% of total expenses (<strong>$50.3M</strong> of $71.4M, p. 12). Again this pattern is
-  not rlly that unusual. It reflects the structural reality of small Maritime universities where fixed staffing
-  costs dominate the budget.
-
-	Also note Deferred Capital Contributions (DCC) — Why does the flow only operate at half? 
-
-Universities often receive large capital grants to build or improve buildings. But accounting rules don’t let them record all that money as revenue at once.
-Instead, they must recognize it slowly over time, as the building is used.
-</p>
-
-<p>
-  Despite these constraints, the diagram also highlights areas of <strong>resilience</strong>. A rise
-  in residence occupancy—from <strong>85% to 95%</strong>—generated roughly <strong>$1.5M</strong> in
-  new revenue (p. 3), and targeted restricted funds continue to support scholarships and specific
-  academic initiatives that would otherwise strain the operating base.
-</p>
-</div>
-<!-- ====================== END MSVU INTERPRETATION BOX ====================== -->
-
-<!-- ====================== UNB INTERPRETATION BOX ====================== -->
-<div id="unb-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
-
-  <h2>Interpreting the  Sankey</h2>
-
-  <p>
-    The University of New Brunswick Sankey is based on the <strong>audited consolidated financial
-    statements for the year ended April 30, 2025</strong>. Unlike Saint Mary’s and King’s, which report
-    highly granular line items inside a single operating structure,  organizes its finances around
-    four main hubs: the <em>Operating Fund</em>, the <em>Restricted/Research Fund</em>, the
-    <em>Ancillary Fund</em>, and the <em>Capital Fund</em>.
-  </p>
-
-  <p>
-    On the left, broad revenue sources such as government grants, tuition and related fees, ancillary
-    income, investment income, and research grants flow into these funds. The central nodes show how
-    those revenues are routed: operating revenues to the Operating Fund, restricted grants to the
-    Restricted/Research Fund, ancillary revenues to the Ancillary Fund, and deferred capital
-    contributions to the Capital Fund.
-  </p>
-
-  <p>
-    On the right, the flows represent ’s major functional expenses: instruction and
-    non-sponsored research, research activity funded through restricted grants, administration and
-    general operations, plant operations, student services, library, central computing, scholarships
-    and bursaries, ancillary operations, and amortization of capital assets. The relatively small
-    number of large functional categories reflects ’s <strong>consolidated, high-level reporting
-    style</strong>.
-  </p>
-
-  <p>
-    Importantly, the <strong>shape</strong> of the  diagram (clean, with limited overlap) is a
-    consequence of this reporting structure, not a difference in the visualization code. The same
-    Sankey engine is applied to all institutions; diagrams that appear denser or more tangled (for
-    example, Saint Mary’s or King’s) simply mirror the more fragmented way those universities report
-    their funds and expense categories in their published documents.
-  </p>
-
-</div>
-<!-- ====================== END UNB INTERPRETATION BOX ====================== -->
-
-	  <!-- ====================== ATLANTIC SCHOOL OF THEOLOGY INTERPRETATION BOX ====================== -->
-<div id="ast-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
-
-  <h2>Atlantic School of Theology – Interpretation Notes</h2>
-
-  <div class="card-subtitle">
-    Based on the <em>Audited Financial Statements for the Year Ended March 31, 2026</em>.
-  </div>
-
-  <p>
-    <strong>Revenue concentration.</strong> Atlantic School of Theology reported
-    approximately <strong>$3.68M in total revenue</strong>. Provincial funding
-    was its largest revenue source at approximately <strong>$1.26M</strong>,
-    followed by assessment revenue of approximately <strong>$761K</strong>
-    and tuition revenue of approximately <strong>$477K</strong>. These three
-    sources account for a substantial proportion of the institution's revenue.
-  </p>
-
-  <p>
-    <strong>Diverse revenue sources.</strong> AST also received revenue from
-    investment income, residence rentals, other rental income, its annual fund,
-    United Church contributions, miscellaneous sources, and graduation fees.
-    This reflects a funding structure combining public support, student
-    contributions, property-related income, and donations.
-  </p>
-
-  <p>
-    <strong>Operating expenditure.</strong> Expenses before amortization
-    totalled approximately <strong>$3.78M</strong>. Academic costs were the
-    largest expense category at approximately <strong>$1.55M</strong>.
-    Other major expenses included administration at <strong>$675K</strong>,
-    physical plant, residence and facilities at <strong>$610K</strong>,
-    advancement at <strong>$362K</strong>, library costs at
-    <strong>$348K</strong>, and bursaries at <strong>$237K</strong>.
-  </p>
-
-  <p>
-    <strong>Annual deficit.</strong> AST recorded a final audited deficit of
-    <strong>$170,673</strong>. Before amortization adjustments, expenses
-    exceeded revenue by approximately <strong>$107,977</strong>. The final
-    deficit also reflects the accounting treatment of capital asset
-    amortization and deferred capital contributions.
-  </p>
-
-  <p>
-    <em>Overall, AST's financial profile reflects a relatively small
-    institution with a diverse mix of public funding, tuition, rental
-    income, investment returns, and donations. Academic expenses represent
-    its largest area of expenditure, while the audited statements report
-    an annual deficit for 2025–2026.</em>
-  </p>
-
-</div>
-<!-- ====================== END ATLANTIC SCHOOL OF THEOLOGY INTERPRETATION BOX ====================== -->
-
-
-
-<!-- ====================== WLU INTERPRETATION BOX ====================== -->
-<div id="wlu-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
-
-  <h2>Wilfrid Laurier University – Interpretation Notes</h2>
-
-  <div class="card-subtitle">
-    Based on the <em>Audited Financial Statements for the Year Ended April 30, 2026</em>.
-  </div>
-
-  <p>
-    <strong>Revenue concentration.</strong> WLU reported approximately
-    <strong>$494.9M in total revenue</strong>. Student fees were the largest
-    source at <strong>$258.6M</strong>, representing just over half of all
-    revenue. Government grants contributed another <strong>$155.5M</strong>.
-    Together, tuition and government grants account for approximately 84% of
-    the university's reported revenue.
-  </p>
-
-  <p>
-    <strong>Personnel costs dominate expenditure.</strong> Salaries totalled
-    <strong>$246.6M</strong>, making them the single largest expense category.
-    When benefits and employee future benefits are included, personnel-related
-    expenses reach approximately <strong>$310.6M</strong>, or about 65% of
-    total expenses. This makes the university's workforce its largest area
-    of expenditure.
-  </p>
-
-  <p>
-    <strong>A broad range of operating expenses.</strong> Beyond personnel,
-    WLU's expenditures include $60.3M in operating costs, $32.6M in
-    scholarships and bursaries, $29.0M in capital amortization, and $26.7M
-    in taxes, utilities, and rent. The Sankey illustrates how revenue is
-    distributed across both institutional operations and student support.
-  </p>
-
-  <p>
-    <strong>Annual surplus.</strong> WLU recorded an annual surplus of
-    <strong>$19.1M</strong>, with revenue exceeding expenses of $475.8M.
-    This represents a surplus margin of approximately 3.9% of total revenue.
-    The surplus is the reported difference between revenue and expenses,
-    rather than an indication that the entire amount is freely available
-    for discretionary spending.
-  </p>
-
-  <p>
-    <em>Overall, WLU's financial profile is characterized by substantial
-    reliance on student fees and government grants, a high concentration
-    of expenditure in personnel, and a positive but relatively modest
-    annual surplus.</em>
-  </p>
-
-</div>
-<!-- ====================== END WLU INTERPRETATION BOX ====================== -->
-
-
-
-  </div> <!-- end tab-chart -->
-
-<!-- TAB: REFERENCES -->
-<div id="tab-references" class="tab-content">
-
-  <div class="card" style="margin-top:20px;">
-    <h2>References</h2>
-
-    <p>The financial flows visualized in this dashboard are drawn exclusively from official, 
-       publicly released financial documents issued by each institution. These documents are the 
-       legally authoritative record of a university’s financial architecture and provide the 
-       audited or approved values for revenues, expenses, and fund allocations.</p>
-
-    <h3>Primary Sources</h3>
-
-    <p>
-      <strong>Dalhousie University.</strong><br>
-      <em>Annual Financial Report 2024–2025.</em> Halifax: Dalhousie University, 2025.<br>
-      <a href="dalhousie-afr-2024-25.pdf" target="_blank">View PDF</a><br>
-      <span class="ref-note">
-        Source for Dalhousie’s consolidated all-funds structure, including operating, research, 
-        ancillary, endowment, and capital flows.
-      </span>
-    </p>
-
-    <p>
-      <strong>Saint Mary’s University.</strong><br>
-      <em>Annual Financial Report for the Year Ended March 31, 2025.</em> Halifax: Saint Mary’s University, 2025.<br>
-      <a href="smu-afr-2025.pdf" target="_blank">View PDF</a><br>
-      <span class="ref-note">
-        Source for SMU’s Operating, Research, Ancillary, Capital, Specific Purpose, and Endowment 
-        fund structure, reflected directly in the Sankey flows.
-      </span>
-    </p>
-
-    <p>
-      <strong>University of King’s College.</strong><br>
-      <em>Financial Statements for the Year Ended March 31, 2024.</em> Halifax: University of King’s College, 2024.<br>
-      <a href="kings-fs-2024.pdf" target="_blank">View PDF</a><br>
-      <span class="ref-note">
-        Source for King’s multi-fund accounting system, including Operating, Restricted, 
-        Endowment, and Capital funds.
-      </span>
-    </p>
-
-    <p>
-      <strong>Mount Saint Vincent University.</strong><br>
-      <em>Financial Statements for the Year Ended March 31, 2025.</em> Halifax: MSVU, 2025.<br>
-      <a href="msvu-fs-2025.pdf" target="_blank">View PDF</a><br>
-      <span class="ref-note">
-        Source for MSVU’s Operating, Restricted Special Purpose, Internally Restricted, 
-        Endowment, and Capital Fund allocations, including internal transfers and amortization flows.
-      </span>
-    </p>
-
-    <p>
-      <strong>University of New Brunswick.</strong><br>
-      <em>2025–2026 Operating Budget.</em> Fredericton & Saint John: UNB, 2025.<br>
-      <a href="unb-operating-budget-2025-26.pdf" target="_blank">View PDF</a><br>
-      <span class="ref-note">
-        Source for UNB’s revenue and expenditure structure. UNB’s operating plan is presented as a 
-        unified operating-fund model, and the Sankey accurately reflects this single-fund architecture.
-      </span>
-    </p>
-
-    <h3>Methodological Notes</h3>
-    <ol>
-      <li>
-        All values shown in the Sankey diagrams are taken directly from audited financial statements 
-        or officially approved operating budgets. Figures are rounded to millions to enhance visual clarity.
-      </li>
-
-      <li>
-        Universities do not use a uniform financial architecture. Dalhousie, SMU, King’s, MSVU, 
-        and UNB each employ different combinations of Operating, Research, Ancillary, Restricted, 
-        Endowment, Capital, and Trust funds. The dashboard reflects each institution’s architecture exactly as published.
-      </li>
-
-      <li>
-        Restricted funds (such as research grants, donor-restricted contributions, endowment income, 
-        or provincial earmarked money) cannot be used for general operations under Public Sector 
-        Accounting Standards (PSAS). They therefore appear as distinct revenue streams in the diagrams.
-      </li>
-
-      <li>
-        Links represent financial flows (revenue → fund → expense), not governance authority, 
-        departmental hierarchy, or policy decisions.
-      </li>
-
-      <li>
-        Differences in the visual “shape” of each Sankey reflect underlying accounting structures,
-        not user error. For example, UNB’s single-fund model produces clean, non-overlapping flows, 
-        while SMU’s multi-fund system naturally generates cross-fund diagonals.
-      </li>
-    </ol>
-
-    <h3>Suggested Citation</h3>
-    <p>
-      “Maritime Universities Financial Flow Dashboard.  
-      Compiled from audited financial statements and approved operating budgets (2024–2025, 2025–2026).”
-    </p>
-  </div>
-
-</div>
-<!-- END TAB: REFERENCES -->
-
-
-  <!-- TAB: INDEX -->
-  <div id="tab-index" class="tab-content">
-    <!-- whatever you already have for the index tab -->
-  </div>
+      <!-- Overview -->
+      <div id="summary-box">
+        <h2>Overview</h2>
+
+        <div class="summary-row">
+          <div class="summary-label">Primary Institution</div>
+          <div class="summary-value" id="summary-primary">Dalhousie University</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Fiscal Year</div>
+          <div class="summary-value" id="summary-year">2024–25</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Total Revenue</div>
+          <div class="summary-value" id="summary-revenue">$967.0M</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Total Expenses</div>
+          <div class="summary-value" id="summary-expenses">$912.1M</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Reported Surplus / Deficit</div>
+          <div class="summary-value" id="summary-result">$54.9M surplus</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Surplus Margin</div>
+          <div class="summary-value" id="summary-margin">5.7%</div>
+        </div>
+
+        <p class="summary-note">
+          Source: Audited financial statements. All amounts in Canadian dollars.
+          Reported annual results may include accounting adjustments.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- UNIVERSITY INTERPRETATION NOTES -->
+    <!-- Add future interpretation boxes below this line. -->
+
+    <!-- SMU -->
+    <div id="smu-interpretation" class="card" style="display:none; margin-top:20px;">
+      <div class="card-title">Saint Mary’s University – Interpretation Notes</div>
+      <div class="card-subtitle">
+        Based on the <em>Annual Financial Report for the year ended March 31, 2025</em>.
+      </div>
+
+      <p><strong>Scale relative to Dalhousie.</strong> Saint Mary’s operates on a much smaller
+      financial scale. In 2025 it reported roughly <strong>$164.2M in revenues</strong> and
+      <strong>$178.5M in expenses</strong>, compared to Dalhousie’s billion-dollar flows.
+      As a result, a few major flows visually dominate the SMU Sankey.</p>
+
+      <p><strong>Concentration of revenue.</strong> Student Fees contribute
+      <strong>$81.521M</strong>, while Provincial Operating Grants add
+      <strong>$38.188M</strong>. Research and other restricted revenues are much smaller,
+      which is why many left-hand flows appear thin.</p>
+
+      <p><strong>Fund accounting structure.</strong> SMU allocates money through six funds:
+      Operating, Capital, Research, Trust, Specific Purpose, and Endowment. This fund-based
+      structure fragments flows compared with Dalhousie’s unified “all funds” view.</p>
+
+      <p><strong>Dominance of operating salaries.</strong> Operating Fund salaries and benefits
+      total <strong>$101.624M</strong>, more than 70% of operating expenditures.</p>
+
+      <p><strong>Restricted funds appear as thin streams.</strong> Research, Trust, Specific Purpose,
+      and Endowment payouts are small compared with operating salaries.</p>
+
+      <p><strong>Capital activity.</strong> Capital Fund expenditures of
+      <strong>$11.594M</strong> mainly reflect amortization and debt service.</p>
+
+      <p><em>Overall, the shape of the flows reflects each university’s internal fund structure.
+      The diagram is accurately showing those differences.</em></p>
+    </div>
+
+    <!-- KING'S -->
+    <div id="kings-interpretation-chart" class="card" style="display:none; margin-top:20px;">
+      <div class="card-title">University of King’s College – Interpretation Notes</div>
+      <div class="card-subtitle">
+        Based on the <em>Financial Statements for the Year Ended March 31, 2024</em>.
+      </div>
+
+      <p>The King’s Sankey reflects a <strong>strict fund-accounting structure</strong>, where Operating,
+      Externally Restricted, Endowment, and Capital Funds remain legally separate (Statement of Financial
+      Position, p. 4). This separation explains why the flows divide into parallel vertical lanes rather
+      than merging into a single unified stream.</p>
+
+      <p>Relative to its size, King’s depends heavily on <strong>restricted and endowed revenue</strong>.
+      Grants, donor gifts, and USS Conference income often bypass the Operating Fund entirely and flow
+      straight into the Externally Restricted Fund (Statement of Operations by Fund, pp. 6–7). In the
+      Sankey, these appear as the distinctive <strong>diagonal jumps</strong> that skip the operating corridor.</p>
+
+      <p>Restricted funds then disperse into <strong>many small, targeted initiatives</strong>—scholarships,
+      athletics, equity programming, library enhancements, and advancement activities (Notes, pp. 10–12).
+      These appear as thin branches on the right side of the diagram, reflecting the legally narrow purposes
+      of these revenues.</p>
+
+      <p>The <strong>Endowment Fund</strong> plays an outsized role despite its modest size: annual payouts
+      of roughly <strong>$0.524M</strong> (Statement of Changes in Net Assets, p. 8) flow almost entirely
+      into scholarships and bursaries, which is why its stream connects directly to student financial aid.</p>
+
+      <p>The <strong>Capital Fund</strong> is driven mainly by amortization of deferred capital contributions
+      (about <strong>$0.434M</strong>, p. 7), creating a stable but narrow flow. This reflects maintenance
+      of existing infrastructure rather than new expansion.</p>
+
+      <p><em>Together, these patterns show a university where restricted and endowed funds quietly carry much
+      of the institutional weight—producing a Sankey that is less a single river and more a set of carefully
+      separated tributaries, each with its own purpose and legal constraints.</em></p>
+    </div>
+
+    <!-- MSVU -->
+    <div id="msvu-interpretation" class="card" style="display:none; margin-top:20px;">
+      <div class="card-title">Mount Saint Vincent University – Interpretation Notes</div>
+      <div class="card-subtitle">
+        Based on the <em>Financial Statements for the Year Ended March 31, 2025</em>.
+      </div>
+
+      <p>MSVU’s Sankey reflects the profile of a <strong>small, teaching focused university</strong>—lean,
+      concentrated, and highly sensitive to enrollment swings. (Expected) With total revenues of
+      <strong>$68.7M</strong> (p. 12), the institution operates at a scale far below SMU or Dalhousie,
+      which naturally produces a tighter, more compact flow structure.</p>
+
+      <p><strong>Tuition</strong> is the dominant revenue source, generating <strong>$31.2M</strong> (p. 12).
+      The enrollment declines recorded in 2025—<strong>−9.6% undergraduate</strong> and
+      <strong>−5.6% international</strong> (pp. 2–3)—translate directly into operating pressure, and the
+      Sankey visualizes this as a heavy left-side reliance on student fees.</p>
+
+      <p>Within the Operating Fund, flows narrow quickly toward <strong>Salaries & Benefits</strong>, which
+      absorb more than 70% of total expenses (<strong>$50.3M</strong> of $71.4M, p. 12). Again this pattern
+      is not rlly that unusual. It reflects the structural reality of small Maritime universities where
+      fixed staffing costs dominate the budget.</p>
+
+      <p>Also note Deferred Capital Contributions (DCC) — Why does the flow only operate at half?</p>
+
+      <p>Universities often receive large capital grants to build or improve buildings. But accounting
+      rules don’t let them record all that money as revenue at once. Instead, they must recognize it
+      slowly over time, as the building is used.</p>
+
+      <p>Despite these constraints, the diagram also highlights areas of <strong>resilience</strong>.
+      A rise in residence occupancy—from <strong>85% to 95%</strong>—generated roughly <strong>$1.5M</strong>
+      in new revenue (p. 3), and targeted restricted funds continue to support scholarships and specific
+      academic initiatives that would otherwise strain the operating base.</p>
+    </div>
+
+    <!-- UNB -->
+    <div id="unb-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+      <h2>Interpreting the Sankey</h2>
+
+      <p>The University of New Brunswick Sankey is based on the <strong>audited consolidated financial
+      statements for the year ended April 30, 2025</strong>. Unlike Saint Mary’s and King’s, which report
+      highly granular line items inside a single operating structure, organizes its finances around
+      four main hubs: the <em>Operating Fund</em>, the <em>Restricted/Research Fund</em>, the
+      <em>Ancillary Fund</em>, and the <em>Capital Fund</em>.</p>
+
+      <p>On the left, broad revenue sources such as government grants, tuition and related fees, ancillary
+      income, investment income, and research grants flow into these funds. The central nodes show how
+      those revenues are routed: operating revenues to the Operating Fund, restricted grants to the
+      Restricted/Research Fund, ancillary revenues to the Ancillary Fund, and deferred capital
+      contributions to the Capital Fund.</p>
+
+      <p>On the right, the flows represent ’s major functional expenses: instruction and non-sponsored
+      research, research activity funded through restricted grants, administration and general operations,
+      plant operations, student services, library, central computing, scholarships and bursaries, ancillary
+      operations, and amortization of capital assets. The relatively small number of large functional
+      categories reflects ’s <strong>consolidated, high-level reporting style</strong>.</p>
+
+      <p>Importantly, the <strong>shape</strong> of the diagram (clean, with limited overlap) is a consequence
+      of this reporting structure, not a difference in the visualization code. The same Sankey engine is
+      applied to all institutions; diagrams that appear denser or more tangled (for example, Saint Mary’s
+      or King’s) simply mirror the more fragmented way those universities report their funds and expense
+      categories in their published documents.</p>
+    </div>
+
+    <!-- ATLANTIC SCHOOL OF THEOLOGY -->
+    <div id="ast-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+      <h2>Atlantic School of Theology – Interpretation Notes</h2>
+
+      <div class="card-subtitle">
+        Based on the <em>Audited Financial Statements for the Year Ended March 31, 2026</em>.
+      </div>
+
+      <p><strong>Revenue concentration.</strong> Atlantic School of Theology reported approximately
+      <strong>$3.68M in total revenue</strong>. Provincial funding was its largest revenue source at
+      approximately <strong>$1.26M</strong>, followed by assessment revenue of approximately
+      <strong>$761K</strong> and tuition revenue of approximately <strong>$477K</strong>.</p>
+
+      <p><strong>Diverse revenue sources.</strong> AST also received revenue from investment income,
+      residence rentals, other rental income, its annual fund, United Church contributions,
+      miscellaneous sources, and graduation fees.</p>
+
+      <p><strong>Operating expenditure.</strong> Expenses before amortization totalled approximately
+      <strong>$3.78M</strong>. Academic costs were the largest expense category at approximately
+      <strong>$1.55M</strong>. Other major expenses included administration at <strong>$675K</strong>,
+      physical plant, residence and facilities at <strong>$610K</strong>, advancement at
+      <strong>$362K</strong>, library costs at <strong>$348K</strong>, and bursaries at <strong>$237K</strong>.</p>
+
+      <p><strong>Annual deficit.</strong> AST recorded a final audited deficit of
+      <strong>$170,673</strong>. Before amortization adjustments, expenses exceeded revenue by
+      approximately <strong>$107,977</strong>. The final deficit also reflects the accounting treatment
+      of capital asset amortization and deferred capital contributions.</p>
+
+      <p><em>Overall, AST's financial profile reflects a relatively small institution with a diverse mix
+      of public funding, tuition, rental income, investment returns, and donations. Academic expenses
+      represent its largest area of expenditure, while the audited statements report an annual deficit
+      for 2025–2026.</em></p>
+    </div>
+
+    <!-- WILFRID LAURIER UNIVERSITY -->
+    <div id="wlu-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+      <h2>Wilfrid Laurier University – Interpretation Notes</h2>
+
+      <div class="card-subtitle">
+        Based on the <em>Audited Financial Statements for the Year Ended April 30, 2026</em>.
+      </div>
+
+      <p><strong>Revenue concentration.</strong> WLU reported approximately
+      <strong>$494.9M in total revenue</strong>. Student fees were the largest source at
+      <strong>$258.6M</strong>, representing just over half of all revenue. Government grants
+      contributed another <strong>$155.5M</strong>. Together, tuition and government grants account
+      for approximately 84% of the university's reported revenue.</p>
+
+      <p><strong>Personnel costs dominate expenditure.</strong> Salaries totalled
+      <strong>$246.6M</strong>, making them the single largest expense category. When benefits and
+      employee future benefits are included, personnel-related expenses reach approximately
+      <strong>$310.6M</strong>, or about 65% of total expenses.</p>
+
+      <p><strong>A broad range of operating expenses.</strong> Beyond personnel, WLU's expenditures
+      include $60.3M in operating costs, $32.6M in scholarships and bursaries, $29.0M in capital
+      amortization, and $26.7M in taxes, utilities, and rent.</p>
+
+      <p><strong>Annual surplus.</strong> WLU recorded an annual surplus of <strong>$19.1M</strong>,
+      with revenue exceeding expenses of $475.8M. This represents a surplus margin of approximately
+      3.9% of total revenue. The surplus is the reported difference between revenue and expenses,
+      rather than an indication that the entire amount is freely available for discretionary spending.</p>
+
+      <p><em>Overall, WLU's financial profile is characterized by substantial reliance on student fees
+      and government grants, a high concentration of expenditure in personnel, and a positive but
+      relatively modest annual surplus.</em></p>
+    </div>
+
+  </section>
+
+<!-- =========================================================
+     BLOCK 5 — REFERENCES AND INDEX
+     
+     ADD NEW UNIVERSITY SOURCES IN THE PRIMARY SOURCES AREA.
+     ADD NEW METHODOLOGICAL EXPLANATIONS IN THE NOTES AREA.
+     ========================================================= -->
+
+  <!-- REFERENCES TAB -->
+  <section id="tab-references" class="tab-content">
+
+    <div class="card" id="ref-box">
+
+      <h2>References</h2>
+
+      <p>
+        The financial flows visualized in this dashboard are drawn exclusively
+        from official, publicly released financial documents issued by each
+        institution. These documents provide the audited or approved values
+        for revenues, expenses, and fund allocations.
+      </p>
+
+      <!-- PRIMARY SOURCES: ADD NEW UNIVERSITIES HERE -->
+
+      <h3>Primary Sources</h3>
+
+      <p>
+        <strong>Dalhousie University.</strong><br>
+        <em>Annual Financial Report 2024–2025.</em> Halifax: Dalhousie University, 2025.<br>
+        <a href="dalhousie-afr-2024-25.pdf" target="_blank" rel="noopener">View PDF</a><br>
+        <span class="ref-note">Source for Dalhousie’s consolidated all-funds structure, including operating, research, ancillary, endowment, and capital flows.</span>
+      </p>
+
+      <p>
+        <strong>Saint Mary’s University.</strong><br>
+        <em>Annual Financial Report for the Year Ended March 31, 2025.</em> Halifax: Saint Mary’s University, 2025.<br>
+        <a href="smu-afr-2025.pdf" target="_blank" rel="noopener">View PDF</a><br>
+        <span class="ref-note">Source for SMU’s Operating, Research, Ancillary, Capital, Specific Purpose, and Endowment fund structure.</span>
+      </p>
+
+      <p>
+        <strong>University of King’s College.</strong><br>
+        <em>Financial Statements for the Year Ended March 31, 2024.</em> Halifax: University of King’s College, 2024.<br>
+        <a href="kings-fs-2024.pdf" target="_blank" rel="noopener">View PDF</a><br>
+        <span class="ref-note">Source for King’s multi-fund accounting system, including Operating, Restricted, Endowment, and Capital funds.</span>
+      </p>
+
+      <p>
+        <strong>Mount Saint Vincent University.</strong><br>
+        <em>Financial Statements for the Year Ended March 31, 2025.</em> Halifax: MSVU, 2025.<br>
+        <a href="msvu-fs-2025.pdf" target="_blank" rel="noopener">View PDF</a><br>
+        <span class="ref-note">Source for MSVU’s Operating, Restricted Special Purpose, Internally Restricted, Endowment, and Capital Fund allocations.</span>
+      </p>
+
+      <p>
+        <strong>University of New Brunswick.</strong><br>
+        <em>2025–2026 Operating Budget.</em> Fredericton & Saint John: UNB, 2025.<br>
+        <a href="unb-operating-budget-2025-26.pdf" target="_blank" rel="noopener">View PDF</a><br>
+        <span class="ref-note">Source for UNB’s revenue and expenditure structure and approved operating budget.</span>
+      </p>
+
+      <!-- END PRIMARY SOURCES -->
+
+      <!-- METHODOLOGY: ADD NEW NOTES HERE -->
+
+      <h3>Methodological Notes</h3>
+
+      <ol>
+        <li>All values shown in the Sankey diagrams are taken directly from audited financial statements or officially approved operating budgets. Figures are rounded to millions to enhance visual clarity.</li>
+
+        <li>Universities do not use a uniform financial architecture. Dalhousie, SMU, King’s, MSVU, and UNB each employ different combinations of Operating, Research, Ancillary, Restricted, Endowment, Capital, and Trust funds. The dashboard reflects each institution’s architecture as published.</li>
+
+        <li>Restricted funds (such as research grants, donor-restricted contributions, endowment income, or provincial earmarked money) cannot be used for general operations under Public Sector Accounting Standards (PSAS). They therefore appear as distinct revenue streams in the diagrams.</li>
+
+        <li>Links represent financial flows (revenue → fund → expense), not governance authority, departmental hierarchy, or policy decisions.</li>
+
+        <li>Differences in the visual “shape” of each Sankey reflect underlying accounting structures, not user error. For example, UNB’s single-fund model produces clean, non-overlapping flows, while SMU’s multi-fund system naturally generates cross-fund diagonals.</li>
+      </ol>
+
+      <!-- END METHODOLOGY -->
+
+      <h3>Suggested Citation</h3>
+
+      <p>
+        “Maritime Universities Financial Flow Dashboard. Compiled from audited
+        financial statements and approved operating budgets (2024–2025, 2025–2026).”
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- INDEX TAB -->
+  <section id="tab-index" class="tab-content">
+
+    <div class="card" id="index-box">
+      <h2>Index</h2>
+
+      <p>
+        A reference guide to the institutions, financial terminology,
+        and accounting concepts used throughout the dashboard.
+      </p>
+
+      <!-- ADD INDEX ENTRIES HERE -->
+
+    </div>
+
+  </section>
 
 </div>
 
+<!-- =========================================================
+     BLOCK 5B — MAIN TAB NAVIGATION
+     One delegated handler for Chart, References, and Index.
+     Keep this as the only main-tab click handler.
+     ========================================================= -->
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const tabs = document.getElementById("tabs");
 
-<!-- ================== BLOCK 6: SANKEY DATA FRAMEWORK ================== -->
+  if (!tabs) return;
+
+  tabs.addEventListener("click", (event) => {
+    const button = event.target.closest(".tab-button");
+
+    if (!button || !tabs.contains(button)) return;
+
+    const target = button.dataset.tab;
+    const targetPanel = document.getElementById(`tab-${target}`);
+
+    if (!targetPanel) return;
+
+    document.querySelectorAll("#tabs .tab-button").forEach((tab) => {
+      tab.classList.toggle("active", tab === button);
+    });
+
+    document.querySelectorAll(".tab-content").forEach((panel) => {
+      panel.classList.toggle("active", panel === targetPanel);
+    });
+  });
+});
+</script>
+
+<!-- =========================================================
+     BLOCK 6 — SANKEY DATA FRAMEWORK
+     
+     KEEP YOUR EXISTING BLOCK 6 HERE.
+     DO NOT REPLACE OR REWRITE YOUR DATA.
+     ========================================================= -->
+
 <script>
 const Institutions = {
   DAL: "dal",
