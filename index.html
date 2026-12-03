@@ -55,17 +55,7 @@
     margin: 0 auto;
     padding: 28px 16px 60px;
   }
-
-  /* ================== HERO SECTION ================== */
-
-  .hero-logo {
-    width: 120px;
-    height: auto;
-    display: block;
-    margin: 0 auto 18px;
-  }
-
-  .hero-title {
+.hero-title {
     text-align: center;
     font-family: 'Playfair Display', serif;
     font-size: 32px;
@@ -262,32 +252,7 @@
     color: #fff;
     border-color: var(--burgundy);
   }
-
-  /* ================== REFERENCES & INDEX ================== */
-
-  #ref-box, #index-box {
-    background: var(--card-white);
-    padding: 26px 24px;
-    border-radius: var(--radius);
-    border: 1px solid #EFEFEA;
-    box-shadow: var(--shadow-soft);
-  }
-
-  #ref-box h2, #index-box h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--burgundy);
-    margin: 0 0 12px;
-  }
-
-  #ref-box p, #index-box p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--text-dark);
-  }
-
-  /* ================== RESPONSIVE ================== */
+/* ================== RESPONSIVE ================== */
 
   @media (max-width: 768px) {
     .hero-title {
@@ -304,6 +269,8 @@
     }
   }
 </style>
+</head>
+<body>
 <!-- ================== END BLOCK 2 ================== -->
 
 <!-- ================== BLOCK 3: HERO HEADER + TABS (CLEAN VERSION) ================== -->
@@ -795,8 +762,6 @@ Instead, they must recognize it slowly over time, as the building is used.
   </div>
 
 </div>
-
-
 
 <!-- ================== BLOCK 6: SANKEY DATA FRAMEWORK ================== -->
 <script>
@@ -1515,7 +1480,7 @@ const sankeyDatasets = {
 <!-- ====================== END BLOCK 7 ====================== -->
 
 
-<<!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
+<!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -2664,25 +2629,25 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <!-- ================== END BLOCK 9 ================== -->
 
-<!-- ================== TAB NAVIGATION FIX ================== -->
+<!-- ================== TAB NAVIGATION ================== -->
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const buttons = document.querySelectorAll(".tab-button");
-  const tabs = document.querySelectorAll(".tab-content");
+const tabs = document.getElementById("tabs");
 
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
-      const target = button.dataset.tab;
+tabs.addEventListener("click", event => {
+  const button = event.target.closest(".tab-button");
+  if (!button) return;
 
-      buttons.forEach(b => b.classList.remove("active"));
-      tabs.forEach(tab => tab.classList.remove("active"));
+  const panel = document.getElementById("tab-" + button.dataset.tab);
+  if (!panel) return;
 
-      button.classList.add("active");
-
-      const selectedTab = document.getElementById("tab-" + target);
-      if (selectedTab) selectedTab.classList.add("active");
-    });
+  document.querySelectorAll(".tab-button, .tab-content").forEach(element => {
+    element.classList.remove("active");
   });
+
+  button.classList.add("active");
+  panel.classList.add("active");
 });
 </script>
 
+</body>
+</html>
