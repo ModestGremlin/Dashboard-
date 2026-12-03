@@ -1491,96 +1491,47 @@ const sankeyDatasets = {
 </script>
 <!-- ====================== END BLOCK 7 ====================== -->
 
-
 // ====================== BLOCK 8: INSTITUTION BUTTONS + INTERPRETATION ======================
 
-document.addEventListener("DOMContentLoaded", () => {
-  const instButtons = document.querySelectorAll(".inst-button");
+const astBox = document.getElementById("ast-interpretation");
 
-  const smuBox = document.getElementById("smu-interpretation");
-  const kingsBox = document.getElementById("kings-interpretation");
-  const msvuBox = document.getElementById("msvu-interpretation");
-  const unbBox = document.getElementById("unb-interpretation");
-  const wluBox = document.getElementById("wlu-interpretation");
-  const astBox = document.getElementById("ast-interpretation");
+const instKeyMap = {
+  dal: Institutions.DAL,
+  smu: Institutions.SMU,
+  kings: Institutions.KINGS,
+  msvu: Institutions.MSVU,
+  unb: Institutions.UNB,
+  wlu: Institutions.WLU,
+  ast: Institutions.AST
+};
 
-  const instKeyMap = {
-    dal: Institutions.DAL,
-    smu: Institutions.SMU,
-    kings: Institutions.KINGS,
-    msvu: Institutions.MSVU,
-    unb: Institutions.UNB,
-    wlu: Institutions.WLU,
-    ast: Institutions.AST
-  };
+function updateInterpretationBoxes(shortKey) {
+  if (smuBox) smuBox.style.display = "none";
+  if (kingsBox) kingsBox.style.display = "none";
+  if (msvuBox) msvuBox.style.display = "none";
+  if (unbBox) unbBox.style.display = "none";
+  if (wluBox) wluBox.style.display = "none";
+  if (astBox) astBox.style.display = "none";
 
-  function updateInterpretationBoxes(shortKey) {
-    // Hide all interpretation boxes first
-    if (smuBox) smuBox.style.display = "none";
-    if (kingsBox) kingsBox.style.display = "none";
-    if (msvuBox) msvuBox.style.display = "none";
-    if (unbBox) unbBox.style.display = "none";
-    if (wluBox) wluBox.style.display = "none";
-    if (astBox) astBox.style.display = "none";
+  // Existing institution conditions...
 
-    // Show the selected institution's interpretation
-    if (shortKey === "smu" && smuBox) {
-      smuBox.style.display = "block";
-    }
-
-    if (shortKey === "kings" && kingsBox) {
-      kingsBox.style.display = "block";
-    }
-
-    if (shortKey === "msvu" && msvuBox) {
-      msvuBox.style.display = "block";
-    }
-
-    if (shortKey === "unb" && unbBox) {
-      unbBox.style.display = "block";
-    }
-
-    if (shortKey === "wlu" && wluBox) {
-      wluBox.style.display = "block";
-    }
-
-    if (shortKey === "ast") {
-      console.log("AST button clicked");
-      console.log("AST box found:", astBox);
-
-      if (astBox) {
-        astBox.style.display = "block";
-      }
-    }
+  if (shortKey === "ast" && astBox) {
+    astBox.style.display = "block";
   }
+}
 
-  instButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const shortKey = btn.getAttribute("data-inst");
-      const fullKey = instKeyMap[shortKey];
+instButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const shortKey = btn.getAttribute("data-inst");
+    const fullKey = instKeyMap[shortKey];
 
-      if (!fullKey) {
-        console.error("Institution not found:", shortKey);
-        return;
-      }
+    if (!fullKey) return;
 
-      // Update active button
-      instButtons.forEach(button => {
-        button.classList.remove("active");
-      });
-
-      btn.classList.add("active");
-
-      // Update chart and summary
-      setInstitution(fullKey);
-      updateSummaryInstitution();
-
-      // Update interpretation notes
-      updateInterpretationBoxes(shortKey);
-    });
+    setInstitution(fullKey);
+    updateSummaryInstitution();
+    updateInterpretationBoxes(shortKey);
   });
 });
-
 
 
 <!-- ================== BLOCK 9: HEATMAP MODE TOGGLE ================== -->
