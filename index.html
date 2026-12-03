@@ -1,7 +1,7 @@
 <!-- ================== BLOCK 1: FOUNDATION ================== -->
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head> 
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -314,7 +314,7 @@
         <button class="control-button inst-button" data-inst="kings">King’s College</button>
         <button class="control-button inst-button" data-inst="msvu">MSVU</button> 
         <button class="control-button inst-button" data-inst="unb">UNB</button> 	
-      	<button class="control-button inst-button" data-inst="unb">WLU</button>
+      	<button class="control-button inst-button" data-inst="wlu">WLU</button>
 	  </div>
 
       <!-- Mode controls -->
@@ -526,6 +526,31 @@ Instead, they must recognize it slowly over time, as the building is used.
 </div>
 <!-- ====================== END UNB INTERPRETATION BOX ====================== -->
 
+	  <!-- ====================== WLU INTERPRETATION BOX ====================== -->
+<div id="wlu-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+
+  <h2>Interpreting the WLU Sankey</h2>
+
+  <p>
+   NOT DONE
+  </p>
+
+  <p>
+   NOT DONE
+  </p>
+
+  <p>
+   NOT DONE <strong>consolidated, high-level reporting
+    style</strong>.
+  </p>
+
+  <p>
+  NOT DONE
+  </p>
+
+</div>
+<!-- ====================== END WLU INTERPRETATION BOX ====================== -->
+
 
 
   </div> <!-- end tab-chart -->
@@ -652,6 +677,7 @@ const Institutions = {
   KINGS: "kings",
   MSVU: "msvu",
   UNB: "unb"
+	WLU: "dal",
 };
 
 let currentInstitution = Institutions.DAL;
@@ -1052,7 +1078,7 @@ const sankeyDatasets = {
   },   // ← IMPORTANT: comma after MSVU block
 
 
-  // ====================== UNIVERSITY OF NEW BRUNSWICK ======================
+   // ====================== UNIVERSITY OF NEW BRUNSWICK ======================
   [Institutions.UNB]: {
     name: "University of New Brunswick",
     fiscalYear: "Year ended April 30, 2025 (Audited Financial Statements)",
@@ -1132,9 +1158,71 @@ const sankeyDatasets = {
       // Capital fund → amortization expense
       { source: 11, target: 24, value: 19.009 }   // Amortization of capital assets
     ]
+  },
+
+  // ====================== WILFRID LAURIER UNIVERSITY ======================
+  [Institutions.WLU]: {
+    name: "Wilfrid Laurier University",
+    fiscalYear: "Year ended April 30, 2026 (Audited Financial Statements)",
+
+    nodes: [
+      // Revenues (0–6)
+      "Student Fees",                              //0
+      "Government Grants",                         //1
+      "Sales & Service",                           //2
+      "Other Revenues",                            //3
+      "Interest & Investment Income",              //4
+      "Donations",                                 //5
+      "Amortization of Deferred Capital Contrib.",  //6
+
+      // Consolidated Hub (7)
+      "Consolidated Operations",                   //7
+
+      // Expenses (8–16)
+      "Salaries",                                  //8
+      "Benefits",                                  //9
+      "Employee Future Benefits",                  //10
+      "Operating Costs",                           //11
+      "Scholarships & Bursaries",                  //12
+      "Taxes, Utilities & Rent",                   //13
+      "Interest Expense",                          //14
+      "Cost of Goods Sold",                        //15
+      "Amortization of Capital Assets",             //16
+
+      // Financial Result (17)
+      "Annual Surplus"                             //17
+    ],
+
+    links: [
+      // REVENUE → CONSOLIDATED OPERATIONS
+      { source: 0, target: 7, value: 258.602 },   // Student fees
+      { source: 1, target: 7, value: 155.546 },   // Government grants
+      { source: 2, target: 7, value: 25.018 },    // Sales & service
+      { source: 3, target: 7, value: 22.771 },    // Other revenues
+      { source: 4, target: 7, value: 17.930 },    // Interest & investment income
+      { source: 5, target: 7, value: 4.742 },     // Donations
+      { source: 6, target: 7, value: 10.299 },    // Amortization of deferred capital contributions
+
+      // CONSOLIDATED OPERATIONS → EXPENSES
+      { source: 7, target: 8, value: 246.609 },   // Salaries
+      { source: 7, target: 9, value: 29.715 },    // Benefits
+      { source: 7, target: 10, value: 34.226 },   // Employee future benefits
+      { source: 7, target: 11, value: 60.306 },   // Operating costs
+      { source: 7, target: 12, value: 32.550 },   // Scholarships & bursaries
+      { source: 7, target: 13, value: 26.737 },   // Taxes, utilities & rent
+      { source: 7, target: 14, value: 8.909 },    // Interest expense
+      { source: 7, target: 15, value: 7.707 },    // Cost of goods sold
+      { source: 7, target: 16, value: 29.015 },   // Amortization of capital assets
+
+      // CONSOLIDATED OPERATIONS → ANNUAL SURPLUS
+      { source: 7, target: 17, value: 19.134 }    // Excess of revenue over expenses
+    ]
   }
 
 };   // ← END OF sankeyDatasets (do not touch this)
+
+	
+	
 </script>
 <!-- ==================== END BLOCK 6 ==================== -->
 
@@ -1257,7 +1345,8 @@ const sankeyDatasets = {
     const smuBox   = document.getElementById("smu-interpretation");
     const kingsBox = document.getElementById("kings-interpretation-chart");
     const msvuBox  = document.getElementById("msvu-interpretation");
-    const unbBox   = document.getElementById("unb-interpretation");   // ✔ ADDED
+    const unbBox   = document.getElementById("unb-interpretation"); 
+	  const wluBox   = document.getElementById("wlu-interpretation"); // ✔ ADDED
 
     // Map short keys in HTML → Institutions enum
     const instKeyMap = {
@@ -1265,7 +1354,8 @@ const sankeyDatasets = {
       smu:   Institutions.SMU,
       kings: Institutions.KINGS,
       msvu:  Institutions.MSVU,
-      unb:   Institutions.UNB           // ✔ ADDED
+      unb:   Institutions.UNB 
+		wlu:   Institutions.WLU  // ✔ ADDED
     };
 
     function updateSummaryInstitution() {
@@ -1281,13 +1371,15 @@ const sankeyDatasets = {
       if (smuBox)   smuBox.style.display   = "none";
       if (kingsBox) kingsBox.style.display = "none";
       if (msvuBox)  msvuBox.style.display  = "none";
-      if (unbBox)   unbBox.style.display   = "none";   // ✔ ADDED
+      if (unbBox)   unbBox.style.display   = "none";
+		 if (wluBox)   WLUBox.style.display   = "none";// ✔ ADDED
 
       // Show selected
       if (shortKey === "smu"   && smuBox)   smuBox.style.display   = "block";
       if (shortKey === "kings" && kingsBox) kingsBox.style.display = "block";
       if (shortKey === "msvu"  && msvuBox)  msvuBox.style.display  = "block";
-      if (shortKey === "unb"   && unbBox)   unbBox.style.display   = "block";   // ✔ ADDED
+      if (shortKey === "unb"   && unbBox)   unbBox.style.display   = "block"; 
+		 if (shortKey === "wlu"   && wluBox)   wluBox.style.display   = "block";// ✔ ADDED
     }
 
     // Button listeners
