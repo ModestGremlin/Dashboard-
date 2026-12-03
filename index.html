@@ -676,8 +676,8 @@ const Institutions = {
   SMU: "smu",
   KINGS: "kings",
   MSVU: "msvu",
-  UNB: "unb"
-	WLU: "dal",
+  UNB: "unb",
+  WLU: "wlu"
 };
 
 let currentInstitution = Institutions.DAL;
@@ -1337,77 +1337,92 @@ const sankeyDatasets = {
 
 <!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const instButtons = document.querySelectorAll(".inst-button");
-    const summaryPrimary = document.getElementById("summary-primary");
+document.addEventListener("DOMContentLoaded", () => {
+  const instButtons = document.querySelectorAll(".inst-button");
+  const summaryPrimary = document.getElementById("summary-primary");
 
-    // Interpretation boxes inside the CHART TAB
-    const smuBox   = document.getElementById("smu-interpretation");
-    const kingsBox = document.getElementById("kings-interpretation-chart");
-    const msvuBox  = document.getElementById("msvu-interpretation");
-    const unbBox   = document.getElementById("unb-interpretation"); 
-	  const wluBox   = document.getElementById("wlu-interpretation"); // ✔ ADDED
+  // Interpretation boxes inside the CHART TAB
+  const smuBox   = document.getElementById("smu-interpretation");
+  const kingsBox = document.getElementById("kings-interpretation-chart");
+  const msvuBox  = document.getElementById("msvu-interpretation");
+  const unbBox   = document.getElementById("unb-interpretation");
+  const wluBox   = document.getElementById("wlu-interpretation");
 
-    // Map short keys in HTML → Institutions enum
-    const instKeyMap = {
-      dal:   Institutions.DAL,
-      smu:   Institutions.SMU,
-      kings: Institutions.KINGS,
-      msvu:  Institutions.MSVU,
-      unb:   Institutions.UNB 
-		wlu:   Institutions.WLU  // ✔ ADDED
-    };
+  // Map HTML button keys to Institutions enum
+  const instKeyMap = {
+    dal:   Institutions.DAL,
+    smu:   Institutions.SMU,
+    kings: Institutions.KINGS,
+    msvu:  Institutions.MSVU,
+    unb:   Institutions.UNB,
+    wlu:   Institutions.WLU
+  };
 
-    function updateSummaryInstitution() {
-      const dataset = sankeyDatasets[currentInstitution];
-      if (dataset && summaryPrimary) {
-        summaryPrimary.textContent = dataset.name;
-      }
+  // Update institution name in summary
+  function updateSummaryInstitution() {
+    const dataset = sankeyDatasets[currentInstitution];
+
+    if (dataset && summaryPrimary) {
+      summaryPrimary.textContent = dataset.name;
+    }
+  }
+
+  // Show/hide interpretation boxes
+  function updateInterpretationBoxes(shortKey) {
+    // Hide all interpretation boxes
+    if (smuBox)   smuBox.style.display = "none";
+    if (kingsBox) kingsBox.style.display = "none";
+    if (msvuBox)  msvuBox.style.display = "none";
+    if (unbBox)   unbBox.style.display = "none";
+    if (wluBox)   wluBox.style.display = "none";
+
+    // Show the selected institution's box
+    if (shortKey === "smu" && smuBox) {
+      smuBox.style.display = "block";
     }
 
-    // Show/hide interpretation boxes
-    function updateInterpretationBoxes(shortKey) {
-      // Hide all boxes
-      if (smuBox)   smuBox.style.display   = "none";
-      if (kingsBox) kingsBox.style.display = "none";
-      if (msvuBox)  msvuBox.style.display  = "none";
-      if (unbBox)   unbBox.style.display   = "none";
-		 if (wluBox)   WLUBox.style.display   = "none";// ✔ ADDED
-
-      // Show selected
-      if (shortKey === "smu"   && smuBox)   smuBox.style.display   = "block";
-      if (shortKey === "kings" && kingsBox) kingsBox.style.display = "block";
-      if (shortKey === "msvu"  && msvuBox)  msvuBox.style.display  = "block";
-      if (shortKey === "unb"   && unbBox)   unbBox.style.display   = "block"; 
-		 if (shortKey === "wlu"   && wluBox)   wluBox.style.display   = "block";// ✔ ADDED
+    if (shortKey === "kings" && kingsBox) {
+      kingsBox.style.display = "block";
     }
 
-    // Button listeners
-    instButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const shortKey = btn.getAttribute("data-inst");
-        const fullKey = instKeyMap[shortKey];
-        if (!fullKey) return;
+    if (shortKey === "msvu" && msvuBox) {
+      msvuBox.style.display = "block";
+    }
 
-        // Visual active state
-        instButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+    if (shortKey === "unb" && unbBox) {
+      unbBox.style.display = "block";
+    }
 
-        // Switch dataset + redraw chart
-        setInstitution(fullKey);
+    if (shortKey === "wlu" && wluBox) {
+      wluBox.style.display = "block";
+    }
+  }
 
-        // Update title
-        updateSummaryInstitution();
+  // Button listeners
+  instButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const shortKey = btn.getAttribute("data-inst");
+      const fullKey = instKeyMap[shortKey];
 
-        // Update interpretation visibility
-        updateInterpretationBoxes(shortKey);
-      });
+      if (!fullKey) return;
+
+      // Update active button
+      instButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      // Switch dataset and redraw chart
+      setInstitution(fullKey);
+
+      // Update summary and interpretation box
+      updateSummaryInstitution();
+      updateInterpretationBoxes(shortKey);
     });
-
-    // Initial load
-    updateSummaryInstitution();
-    updateInterpretationBoxes("dal");
   });
+
+  // Initial load
+  updateSummaryInstitution();
+  updateInterpretationBoxes("dal");
+});
 </script>
 <!-- ================== END BLOCK 8 ================== -->
 
