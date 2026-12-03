@@ -344,6 +344,7 @@ body {
      BLOCK 3 — PAGE HEADER AND MAIN NAVIGATION
      ========================================================= -->
 
+
 <div class="page-wrapper">
 
   <header class="dashboard-header">
@@ -352,8 +353,8 @@ body {
     <div class="hero-subtitle">
       Comparative analysis of university financial flows
       (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU,
-      Atlantic School of Theology, UPEI, Memorial University, and
-      University of Ottawa)
+      Atlantic School of Theology, UPEI, Memorial University,
+      University of Ottawa, and University of Toronto)
       presented in a clean modern analytics style.
     </div>
   </header>
@@ -395,6 +396,7 @@ body {
   <button class="control-button inst-button" data-inst="upei">UPEI</button>
   <button class="control-button inst-button" data-inst="mun">Memorial University</button>
   <button class="control-button inst-button" data-inst="uottawa">University of Ottawa</button>
+  <button class="control-button inst-button" data-inst="utoronto">University of Toronto</button>
 </div>
 
       <!-- Chart display controls -->
@@ -730,12 +732,76 @@ body {
         will be inferred.
       </p>
     </div>
+    <!-- UNIVERSITY OF TORONTO -->
+    <div id="utoronto-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+      <h2>University of Toronto – Financial Architecture</h2>
+
+      <div class="card-subtitle">
+        Based on the <em>Financial Report 2025–26 and Supplementary Financial Report, Year Ended April 30, 2026</em>.
+      </div>
+
+      <p>
+        <strong>Four funds, four different financial purposes.</strong>
+        U of T separates its finances into an Operating Fund, Ancillary
+        Operations, Capital Fund, and Restricted Funds. The Operating Fund
+        supports teaching and administration. Ancillaries run residences,
+        food services, parking and other commercial operations. The Capital
+        Fund holds the university's major physical assets, while Restricted
+        Funds contain research grants, donations and endowments.
+      </p>
+
+      <p>
+        <strong>The operating surplus is not simply money left over.</strong>
+        The Operating Fund recorded $459 million in net income, but this
+        figure includes $173 million transferred to other funds, $96 million
+        in capital funding transfers and $170 million added to reserves.
+        Despite this annual positive result, the Operating Fund ended the
+        year with an accumulated deficit of $83.8 million. Understanding
+        where the surplus goes is just as important as knowing its size.
+      </p>
+
+      <p>
+        <strong>Restricted money is a major part of the institution.</strong>
+        Restricted Funds held $4.60 billion in net assets, including
+        $4.48 billion in endowments. These funds include thousands of
+        individually administered research grants and donor-restricted
+        accounts. Their balances represent substantial institutional
+        resources, but they are governed by the purposes for which they
+        were provided.
+      </p>
+
+      <p>
+        <strong>The Capital Fund reveals the scale of the physical institution.</strong>
+        It held $7.41 billion in assets, including $6.42 billion in capital
+        assets. Its reported annual loss of $112.1 million should not be
+        interpreted like an ordinary operating deficit: capital spending,
+        amortization and the accounting treatment of buildings and other
+        assets shape this result.
+      </p>
+
+      <p>
+        <strong>The bigger picture:</strong>
+        U of T reported $16.76 billion in total assets and $11.55 billion
+        in net assets. But those figures combine operating resources,
+        buildings, reserves, research funding and endowments. The central
+        distinction is between institutional wealth and money available
+        to fund day-to-day university operations.
+      </p>
+
+      <p>
+        <em>Important methodological note: the consolidated financial
+        statements are audited. The supplementary fund-by-fund schedules
+        are unaudited and provide additional detail about how the university
+        manages its finances. They should not be confused with separate
+        audited institutional results.</em>
+      </p>
+    </div>
 
   </section>
 
 <!-- =========================================================
      BLOCK 5 — REFERENCES AND INDEX
-     
+
      ADD NEW UNIVERSITY SOURCES IN THE PRIMARY SOURCES AREA.
      ADD NEW METHODOLOGICAL EXPLANATIONS IN THE NOTES AREA.
      ========================================================= -->
@@ -801,6 +867,20 @@ body {
         <span class="ref-note">Source for the University of Ottawa’s consolidated revenue and expenditure categories.</span>
       </p>
 
+      <p>
+        <strong>University of Toronto.</strong><br>
+        <em>Financial Report 2025–2026.</em> Toronto: University of Toronto, 2026.<br>
+        <a href="https://finance.utoronto.ca/reports/financial/" target="_blank" rel="noopener">View Official Financial Reports</a><br>
+        <span class="ref-note">Source for U of T’s audited consolidated financial statements for the year ended April 30, 2026.</span>
+      </p>
+
+      <p>
+        <strong>University of Toronto.</strong><br>
+        <em>Supplementary Financial Report 2025–2026.</em> Toronto: University of Toronto, 2026.<br>
+        <a href="https://finance.utoronto.ca/wp-content/uploads/Supplementary-Report-2026.pdf" target="_blank" rel="noopener">View Supplementary Report (PDF)</a><br>
+        <span class="ref-note">Source for the unaudited fund-level schedules covering Operating, Ancillary, Capital, and Restricted Funds.</span>
+      </p>
+
       <!-- END PRIMARY SOURCES -->
 
       <!-- METHODOLOGY: ADD NEW NOTES HERE -->
@@ -810,7 +890,7 @@ body {
       <ol>
         <li>All values shown in the Sankey diagrams are taken directly from audited financial statements or officially approved operating budgets. Figures are rounded to millions to enhance visual clarity.</li>
 
-        <li>Universities do not use a uniform financial architecture. Dalhousie, SMU, King’s, MSVU, and UNB each employ different combinations of Operating, Research, Ancillary, Restricted, Endowment, Capital, and Trust funds. The dashboard reflects each institution’s architecture as published.</li>
+        <li>Universities do not use a uniform financial architecture. Dalhousie, SMU, King’s, MSVU, UNB, and the University of Toronto each employ different combinations of Operating, Research, Ancillary, Restricted, Endowment, Capital, and Trust funds. The dashboard reflects each institution’s architecture as published.</li>
 
         <li>Restricted funds (such as research grants, donor-restricted contributions, endowment income, or provincial earmarked money) cannot be used for general operations under Public Sector Accounting Standards (PSAS). They therefore appear as distinct revenue streams in the diagrams.</li>
 
@@ -901,7 +981,8 @@ const Institutions = {
   AST: "ast",
   UPEI: "upei",
   MUN: "mun",
-  UOTTAWA: "uottawa"
+  UOTTAWA: "uottawa",
+  UTORONTO: "utoronto"
 };
 
 let currentInstitution = Institutions.DAL;
@@ -1370,6 +1451,109 @@ const sankeyDatasets = {
       { source: 19, target: 21, value: 56.531 }
     ]
   },
+
+// ====================== UNIVERSITY OF TORONTO ======================
+[Institutions.UTORONTO]: {
+  name: "University of Toronto",
+  fiscalYear: "Year ended April 30, 2026",
+  currencyNote: "All amounts in millions of Canadian dollars. Revenue and expense schedules are unaudited fund-level figures.",
+
+  nodes: [
+    // Revenue Sources (0–5)
+    "Student Fees",                         //0
+    "General Government Grants",            //1
+    "Restricted-Purpose Grants",            //2
+    "Investment Income",                    //3
+    "Sales & Services",                     //4
+    "Donations",                            //5
+
+    // Fund Hubs (6–9)
+    "Operating Fund",                       //6
+    "Ancillary Operations",                 //7
+    "Capital Fund",                         //8
+    "Restricted Funds",                     //9
+
+    // Expenses (10–21)
+    "Salaries",                             //10
+    "Employee Benefits",                    //11
+    "Student Financial Support",            //12
+    "Materials, Supplies & Services",       //13
+    "Amortization",                         //14
+    "Repairs, Maintenance & Leases",        //15
+    "Inter-institutional Contributions",    //16
+    "Cost of Sales & Services",              //17
+    "Travel & Conferences",                 //18
+    "Utilities",                            //19
+    "Interest on Long-term Debt",           //20
+    "Other Expenses"                        //21
+  ],
+
+  links: [
+    // REVENUE → OPERATING FUND
+    { source: 0, target: 6, value: 2353.3 },
+    { source: 1, target: 6, value: 788.1 },
+    { source: 3, target: 6, value: 359.1 },
+    { source: 4, target: 6, value: 247.3 },
+
+    // REVENUE → ANCILLARY OPERATIONS
+    { source: 0, target: 7, value: 18.4 },
+    { source: 2, target: 7, value: 0.8 },
+    { source: 3, target: 7, value: 4.0 },
+    { source: 4, target: 7, value: 267.0 },
+
+    // REVENUE → CAPITAL FUND
+    { source: 0, target: 8, value: 1.6 },
+    { source: 2, target: 8, value: 69.4 },
+    { source: 3, target: 8, value: 25.1 },
+    { source: 4, target: 8, value: 0.8 },
+    { source: 5, target: 8, value: 31.5 },
+
+    // REVENUE → RESTRICTED FUNDS
+    { source: 2, target: 9, value: 507.6 },
+    { source: 3, target: 9, value: 167.5 },
+    { source: 5, target: 9, value: 113.2 },
+
+    // OPERATING FUND → EXPENSES
+    { source: 6, target: 10, value: 1897.1 },
+    { source: 6, target: 11, value: 458.3 },
+    { source: 6, target: 12, value: 362.1 },
+    { source: 6, target: 13, value: 172.0 },
+    { source: 6, target: 14, value: 10.2 },
+    { source: 6, target: 15, value: 188.8 },
+    { source: 6, target: 16, value: 50.5 },
+    { source: 6, target: 18, value: 43.7 },
+    { source: 6, target: 19, value: 43.5 },
+    { source: 6, target: 20, value: 24.0 },
+    { source: 6, target: 21, value: 38.6 },
+
+    // ANCILLARY OPERATIONS → EXPENSES
+    { source: 7, target: 10, value: 14.1 },
+    { source: 7, target: 11, value: 3.0 },
+    { source: 7, target: 13, value: 9.1 },
+    { source: 7, target: 14, value: 30.8 },
+    { source: 7, target: 15, value: 31.6 },
+    { source: 7, target: 17, value: 152.6 },
+    { source: 7, target: 19, value: 15.3 },
+    { source: 7, target: 20, value: 12.1 },
+
+    // CAPITAL FUND → EXPENSES
+    { source: 8, target: 14, value: 234.1 },
+    { source: 8, target: 15, value: 6.4 },
+
+    // RESTRICTED FUNDS → EXPENSES
+    { source: 9, target: 10, value: 307.5 },
+    { source: 9, target: 11, value: 35.4 },
+    { source: 9, target: 12, value: 52.8 },
+    { source: 9, target: 13, value: 152.8 },
+    { source: 9, target: 14, value: 1.9 },
+    { source: 9, target: 15, value: 21.0 },
+    { source: 9, target: 16, value: 111.8 },
+    { source: 9, target: 18, value: 26.5 },
+    { source: 9, target: 19, value: 2.2 },
+    { source: 9, target: 20, value: 1.9 },
+    { source: 9, target: 21, value: 7.8 }
+  ]
+},
 
 
      // ====================== UNIVERSITY OF NEW BRUNSWICK ======================
@@ -1926,6 +2110,13 @@ document.addEventListener("DOMContentLoaded", () => {
       revenue: 1621.237,
       expenses: 1551.208,
       result: 56.531
+    },
+
+    // University of Toronto — 2025–26
+    [Institutions.UTORONTO]: {
+      revenue: 4954.7,
+      expenses: 4519.5,
+      result: 435.2
     }
   };
 
@@ -1936,7 +2127,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const financialYears = {
     [Institutions.UPEI]: "2025–26 (Audited)",
     [Institutions.MUN]: "2025–26 (Audited)",
-    [Institutions.UOTTAWA]: "2025–26 (Audited)"
+    [Institutions.UOTTAWA]: "2025–26 (Audited)",
+    [Institutions.UTORONTO]: "2025–26 (Audited Consolidated)"
   };
 
   // ============================
@@ -2004,7 +2196,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ast: document.getElementById("ast-interpretation"),
     upei: document.getElementById("upei-interpretation"),
     mun: document.getElementById("mun-interpretation"),
-    uottawa: document.getElementById("uottawa-interpretation")
+    uottawa: document.getElementById("uottawa-interpretation"),
+    utoronto: document.getElementById("utoronto-interpretation")
   };
 
   function updateInterpretationBoxes(shortKey) {
@@ -2033,7 +2226,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ast: Institutions.AST,
     upei: Institutions.UPEI,
     mun: Institutions.MUN,
-    uottawa: Institutions.UOTTAWA
+    uottawa: Institutions.UOTTAWA,
+    utoronto: Institutions.UTORONTO
   };
 
   // ============================
@@ -2068,7 +2262,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <!-- ================== END BLOCK 8 ================== -->
-
 
 
 <!-- ================== BLOCK 9: INTERACTIVE 3D SANKEY ================== -->
