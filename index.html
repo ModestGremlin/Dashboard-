@@ -2664,3 +2664,25 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <!-- ================== END BLOCK 9 ================== -->
 
+<!-- ================== TAB NAVIGATION FIX ================== -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const buttons = document.querySelectorAll(".tab-button");
+  const tabs = document.querySelectorAll(".tab-content");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.tab;
+
+      buttons.forEach(b => b.classList.remove("active"));
+      tabs.forEach(tab => tab.classList.remove("active"));
+
+      button.classList.add("active");
+
+      const selectedTab = document.getElementById("tab-" + target);
+      if (selectedTab) selectedTab.classList.add("active");
+    });
+  });
+});
+</script>
+
