@@ -350,13 +350,14 @@ body {
   <header class="dashboard-header">
     <div class="hero-title">Financial Flow Dashboard</div>
 
-    <div class="hero-subtitle">
-      Comparative analysis of university financial flows
-      (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU,
-      Atlantic School of Theology, UPEI, Memorial University,
-      University of Ottawa, and University of Toronto)
-      presented in a clean modern analytics style.
-    </div>
+   <div class="hero-subtitle">
+  Comparative analysis of university financial flows
+  (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU,
+  Atlantic School of Theology, UPEI, Memorial University,
+  University of Ottawa, University of Toronto, University of Waterloo,
+  and Mount Allison University)
+  presented in a clean modern analytics style.
+</div>
   </header>
 
   <!-- Main tabs -->
@@ -397,6 +398,8 @@ body {
   <button class="control-button inst-button" data-inst="mun">Memorial University</button>
   <button class="control-button inst-button" data-inst="uottawa">University of Ottawa</button>
   <button class="control-button inst-button" data-inst="utoronto">University of Toronto</button>
+  <button class="control-button inst-button" data-inst="waterloo">University of Waterloo</button>
+<button class="control-button inst-button" data-inst="mta">Mount Allison University</button>
 </div>
 
       <!-- Chart display controls -->
@@ -559,6 +562,42 @@ body {
       A rise in residence occupancy—from <strong>85% to 95%</strong>—generated roughly <strong>$1.5M</strong>
       in new revenue (p. 3), and targeted restricted funds continue to support scholarships and specific
       academic initiatives that would otherwise strain the operating base.</p>
+    </div>
+
+<!-- UNIVERSITY OF WATERLOO -->
+    <div id="waterloo-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+      <h2>Interpreting the Sankey</h2>
+
+      <div class="card-subtitle">
+        Based on the <em>2025–26 Annual Financial Report</em>, for the year ended April 30, 2026.
+      </div>
+
+      <p>The University of Waterloo Sankey reflects a university with a particularly
+      differentiated fund structure. Its financial reporting separates activity into
+      six funds: the <strong>Operating Fund</strong>, <strong>Research Fund</strong>,
+      <strong>Ancillary Fund</strong>, <strong>Capital Fund</strong>,
+      <strong>Trust Fund</strong>, and <strong>Endowment Fund</strong>.</p>
+
+      <p>The separation of <strong>Research</strong> from general operating activity is
+      especially important. Research funding often comes with restrictions on how and
+      when it can be spent, so it should not be interpreted as freely available
+      operating revenue. The Trust and Endowment Funds also represent distinct
+      financial purposes rather than extensions of the ordinary operating budget.</p>
+
+      <p>The <strong>Ancillary Fund</strong> captures revenue-generating services such
+      as residences, food services, retail and transportation. These activities have
+      their own financial flows and should be distinguished from the university's
+      core academic operations.</p>
+
+      <p>The <strong>Capital Fund</strong> represents another important distinction:
+      capital contributions and expenditures relate to long-term assets and
+      infrastructure, rather than ordinary annual operating activity. Transfers
+      between funds therefore matter when interpreting the diagram.</p>
+
+      <p>Overall, Waterloo's six-fund structure makes the Sankey useful for examining
+      how different financial purposes are separated within one institution. Its
+      appearance is shaped by the university's accounting architecture and reporting
+      categories, not by a different visualization method.</p>
     </div>
 
     <!-- UNB -->
@@ -801,9 +840,6 @@ body {
 
 <!-- =========================================================
      BLOCK 5 — REFERENCES AND INDEX
-
-     ADD NEW UNIVERSITY SOURCES IN THE PRIMARY SOURCES AREA.
-     ADD NEW METHODOLOGICAL EXPLANATIONS IN THE NOTES AREA.
      ========================================================= -->
 
   <!-- REFERENCES TAB -->
@@ -816,87 +852,133 @@ body {
       <p>
         The financial flows visualized in this dashboard are drawn exclusively
         from official, publicly released financial documents issued by each
-        institution. These documents provide the audited or approved values
-        for revenues, expenses, and fund allocations.
+        institution. These documents provide audited, supplementary, or
+        officially approved values for revenues, expenses, and fund allocations.
       </p>
 
-      <!-- PRIMARY SOURCES: ADD NEW UNIVERSITIES HERE -->
+  <!-- ================== PRIMARY SOURCES ================== -->
 
-      <h3>Primary Sources</h3>
+<h3>Primary Sources</h3>
 
-      <p>
-        <strong>Dalhousie University.</strong><br>
-        <em>Annual Financial Report 2024–2025.</em> Halifax: Dalhousie University, 2025.<br>
-        <a href="dalhousie-afr-2024-25.pdf" target="_blank" rel="noopener">View PDF</a><br>
-        <span class="ref-note">Source for Dalhousie’s consolidated all-funds structure, including operating, research, ancillary, endowment, and capital flows.</span>
-      </p>
+<p>
+  <strong>Dalhousie University.</strong><br>
+  <em>Annual Financial Report 2024–2025.</em> Halifax: Dalhousie University, 2025.<br>
+  <a href="https://www.dal.ca/" target="_blank" rel="noopener">Visit Official University Website</a><br>
+  <span class="ref-note">Institutional homepage. The annual financial report is the source for Dalhousie’s consolidated financial statements and all-funds financial structure, including operating, research, ancillary, endowment, and capital activities.</span>
+</p>
 
-      <p>
-        <strong>Saint Mary’s University.</strong><br>
-        <em>Annual Financial Report for the Year Ended March 31, 2025.</em> Halifax: Saint Mary’s University, 2025.<br>
-        <a href="smu-afr-2025.pdf" target="_blank" rel="noopener">View PDF</a><br>
-        <span class="ref-note">Source for SMU’s Operating, Research, Ancillary, Capital, Specific Purpose, and Endowment fund structure.</span>
-      </p>
+<p>
+  <strong>University of King’s College.</strong><br>
+  <em>Financial Statements for the Year Ended March 31, 2024.</em> Halifax: University of King’s College, 2024.<br>
+  <a href="https://ukings.ca/" target="_blank" rel="noopener">Visit Official University Website</a><br>
+  <span class="ref-note">Institutional homepage. The financial statements are the source for King’s fund structure, including Operating, Externally Restricted, Endowment, and Capital Funds.</span>
+</p>
 
-      <p>
-        <strong>University of King’s College.</strong><br>
-        <em>Financial Statements for the Year Ended March 31, 2024.</em> Halifax: University of King’s College, 2024.<br>
-        <a href="kings-fs-2024.pdf" target="_blank" rel="noopener">View PDF</a><br>
-        <span class="ref-note">Source for King’s multi-fund accounting system, including Operating, Restricted, Endowment, and Capital funds.</span>
-      </p>
+<p>
+  <strong>Memorial University of Newfoundland.</strong><br>
+  <em>Financial Reporting.</em> St. John’s: Memorial University.<br>
+  <a href="https://www.mun.ca/" target="_blank" rel="noopener">Visit Official University Website</a><br>
+  <span class="ref-note">Institutional homepage; a direct annual financial report link will be added when the source document is incorporated.</span>
+</p>
 
-      <p>
-        <strong>Mount Saint Vincent University.</strong><br>
-        <em>Financial Statements for the Year Ended March 31, 2025.</em> Halifax: MSVU, 2025.<br>
-        <a href="msvu-fs-2025.pdf" target="_blank" rel="noopener">View PDF</a><br>
-        <span class="ref-note">Source for MSVU’s Operating, Restricted Special Purpose, Internally Restricted, Endowment, and Capital Fund allocations.</span>
-      </p>
+<p>
+  <strong>Mount Allison University.</strong><br>
+  <em>Annual Financial Report 2026.</em> Sackville: Mount Allison University, 2026.<br>
+  <a href="https://mta.ca/sites/default/files/2026-08/MtA%20-%20Annual%20Financail%20Report%202026%20v1.pdf" target="_blank" rel="noopener">View Annual Financial Report (PDF)</a><br>
+  <span class="ref-note">Source for the audited consolidated financial statements for the year ended April 30, 2026, and supplementary fund-level schedules. The supplementary schedules are not independently audited as separate statements.</span>
+</p>
 
-      <p>
-        <strong>University of New Brunswick.</strong><br>
-        <em>2025–2026 Operating Budget.</em> Fredericton & Saint John: UNB, 2025.<br>
-        <a href="unb-operating-budget-2025-26.pdf" target="_blank" rel="noopener">View PDF</a><br>
-        <span class="ref-note">Source for UNB’s revenue and expenditure structure and approved operating budget.</span>
-      </p>
+<p>
+  <strong>Mount Saint Vincent University.</strong><br>
+  <em>Financial Statements for the Year Ended March 31, 2025.</em> Halifax: Mount Saint Vincent University, 2025.<br>
+  <a href="https://www.msvu.ca/" target="_blank" rel="noopener">Visit Official University Website</a><br>
+  <span class="ref-note">Institutional homepage. The financial statements are the source for MSVU’s Operating, Restricted Special Purpose, Internally Restricted, Endowment, and Capital Fund allocations.</span>
+</p>
 
-      <p>
-        <strong>University of Ottawa.</strong><br>
-        <em>Consolidated Financial Statements for the Year Ended April 30, 2026.</em>
-        Ottawa: University of Ottawa, 2026.<br>
-        <a href="https://www.uottawa.ca/about-us/financial-statements" target="_blank" rel="noopener">View Official Financial Statements</a><br>
-        <span class="ref-note">Source for the University of Ottawa’s consolidated revenue and expenditure categories.</span>
-      </p>
+<p>
+  <strong>Saint Mary’s University.</strong><br>
+  <em>Annual Financial Report for the Year Ended March 31, 2025.</em> Halifax: Saint Mary’s University, 2025.<br>
+  <a href="https://www.smu.ca/" target="_blank" rel="noopener">Visit Official University Website</a><br>
+  <span class="ref-note">Institutional homepage. The annual financial report is the source for SMU’s financial statements and its Operating, Research, Ancillary, Capital, Trust, Specific Purpose, and Endowment fund structure.</span>
+</p>
 
-      <p>
-        <strong>University of Toronto.</strong><br>
-        <em>Financial Report 2025–2026.</em> Toronto: University of Toronto, 2026.<br>
-        <a href="https://finance.utoronto.ca/reports/financial/" target="_blank" rel="noopener">View Official Financial Reports</a><br>
-        <span class="ref-note">Source for U of T’s audited consolidated financial statements for the year ended April 30, 2026.</span>
-      </p>
+<p>
+  <strong>University of New Brunswick.</strong><br>
+  <em>2025–2026 Operating Budget.</em> Fredericton and Saint John: University of New Brunswick, 2025.<br>
+  <a href="unb-operating-budget-2025-26.pdf" target="_blank" rel="noopener">View Operating Budget (PDF)</a><br>
+  <span class="ref-note">Source for UNB’s approved operating budget, including projected revenue sources and planned expenditures. This is a budget document, not an audited financial statement.</span>
+</p>
 
-      <p>
-        <strong>University of Toronto.</strong><br>
-        <em>Supplementary Financial Report 2025–2026.</em> Toronto: University of Toronto, 2026.<br>
-        <a href="https://finance.utoronto.ca/wp-content/uploads/Supplementary-Report-2026.pdf" target="_blank" rel="noopener">View Supplementary Report (PDF)</a><br>
-        <span class="ref-note">Source for the unaudited fund-level schedules covering Operating, Ancillary, Capital, and Restricted Funds.</span>
-      </p>
+<p>
+  <strong>University of Ottawa.</strong><br>
+  <em>Consolidated Financial Statements for the Year Ended April 30, 2026.</em> Ottawa: University of Ottawa, 2026.<br>
+  <a href="https://www.uottawa.ca/about-us/financial-statements" target="_blank" rel="noopener">View Official Financial Statements</a><br>
+  <span class="ref-note">Source for the University of Ottawa’s consolidated financial statements, including reported revenue and expenditure categories.</span>
+</p>
 
-      <!-- END PRIMARY SOURCES -->
+<p>
+  <strong>University of Prince Edward Island.</strong><br>
+  <em>Financial Reports.</em> Charlottetown: University of Prince Edward Island.<br>
+  <a href="https://www.upei.ca/" target="_blank" rel="noopener">Visit Official University Website</a><br>
+  <span class="ref-note">Institutional homepage; a direct annual financial report link will be added when the source document is incorporated.</span>
+</p>
 
-      <!-- METHODOLOGY: ADD NEW NOTES HERE -->
+<p>
+  <strong>University of Toronto.</strong><br>
+  <em>Financial Report 2025–2026.</em> Toronto: University of Toronto, 2026.<br>
+  <a href="https://finance.utoronto.ca/reports/financial/" target="_blank" rel="noopener">View Official Financial Reports</a><br>
+  <span class="ref-note">Source for U of T’s audited consolidated financial statements for the year ended April 30, 2026.</span>
+</p>
+
+<p>
+  <strong>University of Toronto.</strong><br>
+  <em>Supplementary Financial Report 2025–2026.</em> Toronto: University of Toronto, 2026.<br>
+  <a href="https://finance.utoronto.ca/wp-content/uploads/Supplementary-Report-2026.pdf" target="_blank" rel="noopener">View Supplementary Report (PDF)</a><br>
+  <span class="ref-note">Source for additional fund-level schedules covering Operating, Ancillary, Capital, and Restricted Funds. These supplementary schedules are not audited as a separate set of financial statements.</span>
+</p>
+
+<p>
+  <strong>University of Waterloo.</strong><br>
+  <em>2026 Annual Financial Report.</em> Waterloo: University of Waterloo, 2026.<br>
+  <a href="https://uwaterloo.ca/finance/sites/default/files/uploads/documents/2026-annual-financial-report-final-to-publish.pdf" target="_blank" rel="noopener">View Annual Financial Report (PDF)</a><br>
+  <span class="ref-note">Source for Waterloo’s audited consolidated financial statements for the year ended April 30, 2026, and its fund-level reporting, including Operating, Research, Ancillary, Capital, Trust, and Endowment activities.</span>
+</p>
+
+<p>
+  <strong>Wilfrid Laurier University.</strong><br>
+  <em>Financial Reports.</em> Waterloo: Wilfrid Laurier University.<br>
+  <a href="https://www.wlu.ca/" target="_blank" rel="noopener">Visit Official University Website</a><br>
+  <span class="ref-note">Institutional homepage; a direct annual financial report link will be added when the source document is incorporated.</span>
+</p>
+
+<p>
+  <strong>Atlantic School of Theology.</strong><br>
+  <em>Financial Reports.</em> Halifax: Atlantic School of Theology.<br>
+  <a href="https://www.astheology.ns.ca/" target="_blank" rel="noopener">Visit Official University Website</a><br>
+  <span class="ref-note">Institutional homepage; a direct annual financial report link will be added when the source document is incorporated.</span>
+</p>
+
+<!-- ================== END PRIMARY SOURCES ================== -->
+      <!-- METHODOLOGY -->
 
       <h3>Methodological Notes</h3>
 
       <ol>
-        <li>All values shown in the Sankey diagrams are taken directly from audited financial statements or officially approved operating budgets. Figures are rounded to millions to enhance visual clarity.</li>
+        <li>Values are taken from audited financial statements, supplementary financial schedules, or officially approved operating budgets, depending on the institution and the data displayed. Figures are rounded to millions to enhance visual clarity.</li>
 
-        <li>Universities do not use a uniform financial architecture. Dalhousie, SMU, King’s, MSVU, UNB, and the University of Toronto each employ different combinations of Operating, Research, Ancillary, Restricted, Endowment, Capital, and Trust funds. The dashboard reflects each institution’s architecture as published.</li>
+        <li>Universities do not use a uniform financial architecture. Dalhousie, SMU, King’s, MSVU, UNB, Mount Allison, the University of Toronto, and Waterloo employ different combinations of Operating, Research, Ancillary, Restricted, Endowment, Capital, Special Purpose, and Trust funds. The dashboard reflects each institution’s published reporting categories.</li>
 
-        <li>Restricted funds (such as research grants, donor-restricted contributions, endowment income, or provincial earmarked money) cannot be used for general operations under Public Sector Accounting Standards (PSAS). They therefore appear as distinct revenue streams in the diagrams.</li>
+        <li>Restricted funds, such as research grants, donor-restricted contributions, endowment income, or provincial earmarked money, are subject to restrictions on their use. They should not automatically be interpreted as resources available for general operations.</li>
 
         <li>Links represent financial flows (revenue → fund → expense), not governance authority, departmental hierarchy, or policy decisions.</li>
 
-        <li>Differences in the visual “shape” of each Sankey reflect underlying accounting structures, not user error. For example, UNB’s single-fund model produces clean, non-overlapping flows, while SMU’s multi-fund system naturally generates cross-fund diagonals.</li>
+        <li>Differences in the visual “shape” of each Sankey reflect underlying accounting structures, not user error. Institutions with separately reported research, trust, and endowment funds may produce more differentiated flows than institutions with consolidated reporting structures.</li>
+
+        <li>Waterloo reports six distinct funds: Operating, Research, Ancillary, Capital, Trust, and Endowment. These are kept separate in the dashboard to preserve the distinctions made in its published financial reporting.</li>
+
+        <li>Mount Allison’s consolidated financial statements are audited. Its supplementary fund schedules provide additional financial detail but are not independently audited as separate financial statements.</li>
+
+        <li>Where supplementary schedules or approved budgets are used, the dashboard identifies them separately from audited consolidated financial statements. Consolidated totals and supplementary fund-level figures should not be treated as interchangeable.</li>
       </ol>
 
       <!-- END METHODOLOGY -->
@@ -905,7 +987,8 @@ body {
 
       <p>
         “Maritime Universities Financial Flow Dashboard. Compiled from audited
-        financial statements and approved operating budgets (2024–2025, 2025–2026).”
+        financial statements, supplementary financial schedules, and approved
+        operating budgets (2024–2025, 2025–2026).”
       </p>
 
     </div>
@@ -964,10 +1047,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+
 <!-- =========================================================
      BLOCK 6 — SANKEY DATA FRAMEWORK
-
-     Institution identifiers and data framework.
      ========================================================= -->
 
 <script>
@@ -982,7 +1064,9 @@ const Institutions = {
   UPEI: "upei",
   MUN: "mun",
   UOTTAWA: "uottawa",
-  UTORONTO: "utoronto"
+  UTORONTO: "utoronto",
+  WATERLOO: "waterloo",
+  MTA: "mta"
 };
 
 let currentInstitution = Institutions.DAL;
@@ -1380,7 +1464,211 @@ const sankeyDatasets = {
 
       { source: 11, target: 20, value: 3.150 }
     ]
-  },   // ← IMPORTANT: comma after MSVU block
+  },   
+
+// ====================== MOUNT ALLISON UNIVERSITY ======================
+[Institutions.MTA]: {
+  name: "Mount Allison University",
+  fiscalYear: "Year ended April 30, 2026",
+  currencyNote: "All amounts in millions of dollars (Mount Allison Annual Financial Report 2026).",
+
+  nodes: [
+    // 0–8: Consolidated revenue sources
+    "Provincial Government Grants",       //0
+    "Federal Government Grants",          //1
+    "Student Fees",                       //2
+    "Bequests & Donations",               //3
+    "Non-Government Grants & Contracts",  //4
+    "Bookstore & Conference Income",      //5
+    "Investment Income",                  //6
+    "Other Income",                       //7
+    "Deferred Capital Contributions",     //8
+
+    // 9: Revenue total
+    "Total Revenue",                      //9
+
+    // 10–16: Funds
+    "General Operating Fund",             //10
+    "Ancillary Operating Fund",            //11
+    "Special Program Operating Fund",     //12
+    "Research Fund",                      //13
+    "Special Purpose Fund",               //14
+    "Endowment Expendable Fund",           //15
+    "Capital Asset Fund",                 //16
+
+    // 17–24: Expense categories
+    "Academic Departments",               //17
+    "Library",                            //18
+    "Computing Services",                 //19
+    "Administrative & General Services", //20
+    "Physical Plant",                     //21
+    "Student Services",                   //22
+    "Ancillary Services",                 //23
+    "Amortization of Capital Assets",     //24
+
+    // 25: Expense total
+    "Total Expenses"                      //25
+  ],
+
+  links: [
+    // -------- REVENUE SOURCES → TOTAL REVENUE --------
+    { source: 0, target: 9, value: 27.002985 },
+    { source: 1, target: 9, value: 3.983766 },
+    { source: 2, target: 9, value: 46.626505 },
+    { source: 3, target: 9, value: 2.902007 },
+    { source: 4, target: 9, value: 0.390120 },
+    { source: 5, target: 9, value: 2.285413 },
+    { source: 6, target: 9, value: 24.802831 },
+    { source: 7, target: 9, value: 1.623292 },
+    { source: 8, target: 9, value: 2.774061 },
+
+    // -------- TOTAL REVENUE → FUNDS --------
+    { source: 9, target: 10, value: 60.075906 },
+    { source: 9, target: 11, value: 16.643226 },
+    { source: 9, target: 12, value: 18.187449 },
+    { source: 9, target: 13, value: 3.512218 },
+    { source: 9, target: 14, value: 3.049107 },
+    { source: 9, target: 15, value: 8.149013 },
+    { source: 9, target: 16, value: 2.774061 },
+
+    // -------- GENERAL OPERATING FUND → EXPENSES --------
+    { source: 10, target: 17, value: 31.598712 },
+    { source: 10, target: 18, value: 2.854199 },
+    { source: 10, target: 19, value: 2.849260 },
+    { source: 10, target: 20, value: 8.477923 },
+    { source: 10, target: 21, value: 7.547297 },
+    { source: 10, target: 22, value: 5.161713 },
+
+    // -------- ANCILLARY OPERATING FUND → EXPENSES --------
+    { source: 11, target: 19, value: 0.121968 },
+    { source: 11, target: 20, value: 0.757621 },
+    { source: 11, target: 21, value: 4.057689 },
+    { source: 11, target: 22, value: 0.278103 },
+    { source: 11, target: 23, value: 7.858372 },
+
+    // -------- SPECIAL PROGRAM OPERATING FUND → EXPENSES --------
+    { source: 12, target: 17, value: 0.534423 },
+    { source: 12, target: 20, value: 3.200572 },
+    { source: 12, target: 22, value: 0.408103 },
+
+    // -------- RESEARCH FUND → EXPENSES --------
+    { source: 13, target: 17, value: 3.107855 },
+    { source: 13, target: 18, value: 0.001634 },
+    { source: 13, target: 20, value: 0.016830 },
+    { source: 13, target: 22, value: 0.053626 },
+
+    // -------- SPECIAL PURPOSE FUND → EXPENSES --------
+    { source: 14, target: 17, value: 0.425398 },
+    { source: 14, target: 18, value: 0.106418 },
+    { source: 14, target: 19, value: 0.189400 },
+    { source: 14, target: 20, value: 0.086729 },
+    { source: 14, target: 22, value: 2.637414 },
+    { source: 14, target: 23, value: 0.073580 },
+
+    // -------- ENDOWMENT EXPENDABLE FUND → EXPENSES --------
+    { source: 15, target: 17, value: 1.061924 },
+    { source: 15, target: 18, value: 0.489425 },
+    { source: 15, target: 20, value: 1.480406 },
+    { source: 15, target: 21, value: 0.632766 },
+    { source: 15, target: 22, value: 4.869922 },
+
+    // -------- CAPITAL ASSET FUND → EXPENSES --------
+    { source: 16, target: 24, value: 6.953223 },
+
+    // -------- EXPENSE CATEGORIES → TOTAL EXPENSES --------
+    { source: 17, target: 25, value: 36.728312 },
+    { source: 18, target: 25, value: 3.451677 },
+    { source: 19, target: 25, value: 3.160628 },
+    { source: 20, target: 25, value: 14.020081 },
+    { source: 21, target: 25, value: 12.237752 },
+    { source: 22, target: 25, value: 13.408880 },
+    { source: 23, target: 25, value: 7.931952 },
+    { source: 24, target: 25, value: 6.953223 }
+  ]
+},
+
+// ====================== UNIVERSITY OF WATERLOO ======================
+[Institutions.WATERLOO]: {
+  name: "University of Waterloo",
+  fiscalYear: "Year ended April 30, 2026",
+  currencyNote: "All amounts in millions of dollars (Waterloo Annual Financial Report 2026).",
+
+  nodes: [
+    // 0–5: Consolidated revenue categories
+    "Academic Fees",                         //0
+    "Donations",                             //1
+    "Grants & Contracts",                    //2
+    "Sales, Services & Other Revenue",       //3
+    "Investment Income",                     //4
+    "Amortization of Deferred Capital Contributions", //5
+
+    // 6: Consolidated revenue total
+    "Total Consolidated Revenue",            //6
+
+    // 7–15: Consolidated expenses
+    "Total Consolidated Expenses",           //7
+    "Salaries & Employee Benefits",          //8
+    "Cost of Goods Sold",                    //9
+    "Supplies & Other",                      //10
+    "Travel",                                //11
+    "Minor Repairs & Renovations",           //12
+    "Equipment, Maintenance & Rentals",      //13
+    "Scholarships & Bursaries",              //14
+    "Municipal Taxes & Utilities",           //15
+    "Amortization of Capital Assets",        //16
+
+    // 17: Reported fund revenue
+    "Reported Fund Revenue",                 //17
+
+    // 18–23: Six fund hubs
+    "Operating Fund",                        //18
+    "Research Fund",                         //19
+    "Ancillary Fund",                        //20
+    "Capital Fund",                          //21
+    "Trust Fund",                            //22
+    "Endowment Fund",                        //23
+
+    // 24: Reported fund expenses
+    "Reported Fund Expenses"                 //24
+  ],
+
+  links: [
+    // -------- REVENUE CATEGORIES → CONSOLIDATED REVENUE --------
+    { source: 0, target: 6, value: 561.603 },
+    { source: 1, target: 6, value: 18.606 },
+    { source: 2, target: 6, value: 499.321 },
+    { source: 3, target: 6, value: 158.310 },
+    { source: 4, target: 6, value: 107.010 },
+    { source: 5, target: 6, value: 35.102 },
+
+    // -------- CONSOLIDATED EXPENSES → EXPENSE CATEGORIES --------
+    { source: 7, target: 8, value: 850.625 },
+    { source: 7, target: 9, value: 15.808 },
+    { source: 7, target: 10, value: 161.171 },
+    { source: 7, target: 11, value: 18.724 },
+    { source: 7, target: 12, value: 4.688 },
+    { source: 7, target: 13, value: 24.321 },
+    { source: 7, target: 14, value: 145.357 },
+    { source: 7, target: 15, value: 29.905 },
+    { source: 7, target: 16, value: 58.280 },
+
+    // -------- REPORTED FUND REVENUE → SIX FUNDS --------
+    { source: 17, target: 18, value: 954.7 },
+    { source: 17, target: 19, value: 186.5 },
+    { source: 17, target: 20, value: 97.4 },
+    { source: 17, target: 21, value: 37.3 },
+    { source: 17, target: 22, value: 33.2 },
+    { source: 17, target: 23, value: 70.9 },
+
+    // -------- SIX FUNDS → REPORTED FUND EXPENSES --------
+    { source: 18, target: 24, value: 950.8 },
+    { source: 19, target: 24, value: 185.9 },
+    { source: 20, target: 24, value: 75.8 },
+    { source: 21, target: 24, value: 49.8 },
+    { source: 22, target: 24, value: 33.2 },
+    { source: 23, target: 24, value: 13.4 }
+  ]
+},
 
 // ====================== UNIVERSITY OF OTTAWA ======================
   [Institutions.UOTTAWA]: {
@@ -2037,6 +2325,7 @@ const sankeyDatasets = {
 
 
 
+
 <!-- ================== BLOCK 8: INSTITUTION SWITCHING ================== -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -2044,7 +2333,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const instButtons = document.querySelectorAll(".inst-button");
 
   // ============================
-  // AUDITED FINANCIAL SUMMARIES
+  // FINANCIAL SUMMARIES
   // Amounts: millions of CAD
   // ============================
 
@@ -2091,32 +2380,40 @@ document.addEventListener("DOMContentLoaded", () => {
       result: 0.112093
     },
 
-    // UPEI — 2025–26 audited statements
     [Institutions.UPEI]: {
       revenue: 244.529534,
       expenses: 231.876340,
       result: 12.653194
     },
 
-    // Memorial University — 2025–26 audited statements
     [Institutions.MUN]: {
       revenue: 729.823,
       expenses: 711.395,
       result: 18.428
     },
 
-    // University of Ottawa — 2025–26 audited statements
     [Institutions.UOTTAWA]: {
       revenue: 1621.237,
       expenses: 1551.208,
       result: 56.531
     },
 
-    // University of Toronto — 2025–26
     [Institutions.UTORONTO]: {
       revenue: 4954.7,
       expenses: 4519.5,
       result: 435.2
+    },
+
+    [Institutions.WATERLOO]: {
+      revenue: 1379.952,
+      expenses: 1308.879,
+      result: 92.696
+    },
+
+    [Institutions.MTA]: {
+      revenue: 112.390980,
+      expenses: 97.892505,
+      result: 14.498475
     }
   };
 
@@ -2128,7 +2425,9 @@ document.addEventListener("DOMContentLoaded", () => {
     [Institutions.UPEI]: "2025–26 (Audited)",
     [Institutions.MUN]: "2025–26 (Audited)",
     [Institutions.UOTTAWA]: "2025–26 (Audited)",
-    [Institutions.UTORONTO]: "2025–26 (Audited Consolidated)"
+    [Institutions.UTORONTO]: "2025–26 (Audited Consolidated)",
+    [Institutions.WATERLOO]: "2025–26 (Audited Consolidated)",
+    [Institutions.MTA]: "2025–26 (Audited Consolidated)"
   };
 
   // ============================
@@ -2197,7 +2496,9 @@ document.addEventListener("DOMContentLoaded", () => {
     upei: document.getElementById("upei-interpretation"),
     mun: document.getElementById("mun-interpretation"),
     uottawa: document.getElementById("uottawa-interpretation"),
-    utoronto: document.getElementById("utoronto-interpretation")
+    utoronto: document.getElementById("utoronto-interpretation"),
+    waterloo: document.getElementById("waterloo-interpretation"),
+    mta: document.getElementById("mta-interpretation")
   };
 
   function updateInterpretationBoxes(shortKey) {
@@ -2227,7 +2528,9 @@ document.addEventListener("DOMContentLoaded", () => {
     upei: Institutions.UPEI,
     mun: Institutions.MUN,
     uottawa: Institutions.UOTTAWA,
-    utoronto: Institutions.UTORONTO
+    utoronto: Institutions.UTORONTO,
+    waterloo: Institutions.WATERLOO,
+    mta: Institutions.MTA
   };
 
   // ============================
@@ -2240,7 +2543,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const shortKey = btn.getAttribute("data-inst");
       const fullKey = instKeyMap[shortKey];
 
-      if (!fullKey) return;
+      if (!fullKey) {
+        console.error("Unknown institution:", shortKey);
+        return;
+      }
+
+      if (!sankeyDatasets[fullKey]) {
+        console.error("Missing Sankey dataset:", fullKey);
+        return;
+      }
 
       instButtons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
@@ -2262,7 +2573,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <!-- ================== END BLOCK 8 ================== -->
-
 
 <!-- ================== BLOCK 9: INTERACTIVE 3D SANKEY ================== -->
 <script>
