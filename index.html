@@ -354,7 +354,8 @@ body {
       (Dalhousie, Saint Mary’s, King’s College, MSVU, UNB, WLU,
       Atlantic School of Theology, UPEI, Memorial University,
       University of Ottawa, University of Toronto, University of Waterloo,
-      Mount Allison University, and McGill University)
+      Mount Allison University, McGill University, Queen’s University,
+      Western University, and McMaster University)
       presented in a clean modern analytics style.
     </div>
   </header>
@@ -384,7 +385,7 @@ body {
         funds and expenses for the selected institution.
       </div>
 
-      <!-- Institution selector -->
+          <!-- Institution selector -->
       <div class="control-row">
         <button class="control-button inst-button active" data-inst="dal">Dalhousie</button>
         <button class="control-button inst-button" data-inst="smu">Saint Mary’s</button>
@@ -400,6 +401,9 @@ body {
         <button class="control-button inst-button" data-inst="waterloo">University of Waterloo</button>
         <button class="control-button inst-button" data-inst="mta">Mount Allison University</button>
         <button class="control-button inst-button" data-inst="mcgill">McGill University</button>
+        <button class="control-button inst-button" data-inst="queens">Queen’s University</button>
+        <button class="control-button inst-button" data-inst="western">Western University</button>
+        <button class="control-button inst-button" data-inst="mcmaster">McMaster University</button>
       </div>
 
       <!-- Chart display controls -->
@@ -860,6 +864,29 @@ body {
       benefits, and a positive annual surplus.</em></p>
     </div>
 
+<!-- QUEEN'S UNIVERSITY -->
+<div id="queens-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
+  <h2>Queen's University – Financial Architecture</h2>
+
+  <div class="card-subtitle">
+    Based on the <em>Annual Financial Report for the Year Ended April 30, 2026</em>.
+  </div>
+
+  <p><strong>A six-fund financial structure.</strong> Queen's organizes its finances across six funds: Operating, Ancillaries, Trust and Endowments, Research, Capital, and Consolidated Entities. Each fund records revenue and expenses associated with a different area of university activity. This structure makes it possible to distinguish ordinary university operations from restricted research funding, endowment activity and capital investment.</p>
+
+  <p><strong>Operating Fund.</strong> The Operating Fund is the central financial base of the university, reporting $766.2M in revenue and $765.5M in expenses. Student fees and provincial operating grants are its largest revenue sources. It supports core university activities, including salaries, student assistance, services and administration.</p>
+
+  <p><strong>Research and restricted funding.</strong> The Research Fund reported $206.8M in revenue, primarily from grants and contracts. Its finances are distinct from the general operating budget because research funding is tied to specific projects and purposes. The Trust and Endowment Fund similarly manages resources associated with donations, investment income and other restricted activities.</p>
+
+  <p><strong>Capital and infrastructure.</strong> The Capital Fund records capital-related revenue and expenditures, including deferred capital contributions, building amortization and renovations. Transfers from other funds help finance infrastructure and capital projects. In 2025–26, the Capital Fund received substantial net transfers, including funding for the Bioscience Facility, 235 Frontenac Street and deferred maintenance.</p>
+
+  <p><strong>Interfund transfers.</strong> Money moves between funds to support shared university priorities. These transfers include capital-project funding, loan repayments, research overhead and departmental allocations. They are important to understanding Queen's financial architecture because a fund's reported expenses can include transfers to another fund, rather than only direct payments to external suppliers.</p>
+
+  <p><strong>Consolidated financial position.</strong> Across all six funds, Queen's reported $1,200.1M in revenue and $1,184.1M in expenses. The resulting $16.0M excess increased to a final consolidated surplus of $160.4M after $144.4M in investment income not allocated to operations. This distinction matters: the final surplus should not be interpreted as $160.4M of additional operating money available for discretionary spending.</p>
+
+  <p><em>Overall, Queen's financial architecture separates core operations, research, endowment activity and capital investment while allowing resources to move between funds. Its financial statements therefore show not just how much money the university receives and spends, but how that money is organized, restricted and redistributed across the institution.</em></p>
+</div>
+
     <!-- UNIVERSITY OF OTTAWA -->
     <div id="uottawa-interpretation" class="institution-interpretation card" style="display:none; margin-top:20px;">
       <h2>University of Ottawa – Interpretation Notes</h2>
@@ -1073,6 +1100,24 @@ body {
   <a href="https://www.mcgill.ca/vpadmin/sites/vpadmin/files/2026-11/financial-report-board-of-governors-2025-26.pdf" target="_blank" rel="noopener">View Audited Financial Statements (PDF)</a><br>
   <span class="ref-note">Source for McGill’s audited financial statements for the year ended April 30, 2026. The report covers the Operating, Restricted, Plant, and Endowment Funds.</span>
 </p>
+<p>
+  <strong>Queen’s University.</strong><br>
+  <em>Annual Financial Report 2025–26.</em> Kingston: Queen’s University, 2026.<br>
+  <a href="https://www.queensu.ca/financialservices/sites/finswww/files/uploaded_files/Publications/Annual%20Budget%20Reports/Queen%27s%20University%20at%20Kingston%202026.pdf" target="_blank" rel="noopener">View Annual Financial Report (PDF)</a><br>
+  <span class="ref-note">Source for Queen’s audited consolidated financial statements for the year ended April 30, 2026, and its supplementary fund-level financial reporting.</span>
+</p>
+<p>
+  <strong>Western University.</strong><br>
+  <em>Annual Financial Report 2025–26.</em> London: Western University, 2026.<br>
+  <a href="[OFFICIAL PDF URL]" target="_blank" rel="noopener">View Annual Financial Report (PDF)</a><br>
+  <span class="ref-note">Source for Western University’s audited consolidated financial statements and supplementary financial reporting.</span>
+</p>
+<p>
+  <strong>McMaster University.</strong><br>
+  <em>Annual Financial Report 2025–26.</em> Hamilton: McMaster University, 2026.<br>
+  <a href="https://financial-affairs.mcmaster.ca/app/uploads/2018/07/FS_AFR_2025-26-V6.pdf" target="_blank" rel="noopener">View Annual Financial Report (PDF)</a><br>
+  <span class="ref-note">Source for McMaster University's 2025–26 annual financial reporting, including its consolidated financial statements and supplementary operating fund information.</span>
+</p>
 
 <!-- ================== END PRIMARY SOURCES ================== -->
       <!-- METHODOLOGY -->
@@ -1183,7 +1228,10 @@ const Institutions = {
   UTORONTO: "utoronto",
   WATERLOO: "waterloo",
   MTA: "mta",
-  MCGILL: "mcgill"
+  MCGILL: "mcgill",
+  QUEENS: "queens",
+  WESTERN: "western",
+  MCMASTER: "mcmaster"
 };
 
 let currentInstitution = Institutions.DAL;
@@ -1432,6 +1480,271 @@ const sankeyDatasets = {
     ]
   },
 
+// ====================== QUEEN'S UNIVERSITY ======================
+[Institutions.QUEENS]: {
+  name: "Queen's University",
+  fiscalYear: "Year ended April 30, 2026",
+  currencyNote: "All amounts in millions of dollars (Queen's Annual Financial Report 2025–26).",
+
+  nodes: [
+    // Revenue Sources (0–9)
+    "Student Fees",                              //0
+    "Provincial Operating Grant",                //1
+    "Other Grants & Contracts",                  //2
+    "Sales of Services & Products",              //3
+    "Investment Income – Allocated",             //4
+    "Other Revenue",                             //5
+    "Amortization of Deferred Capital Contributions", //6
+    "Donations",                                 //7
+    "Unallocated Investment Income",             //8
+    "Expense Credits & Reclassifications",       //9
+
+    // Funds (10–15)
+    "Operating Fund",                            //10
+    "Ancillaries Fund",                          //11
+    "Trust & Endowment Fund",                    //12
+    "Research Fund",                             //13
+    "Capital Fund",                              //14
+    "Consolidated Entities",                     //15
+
+    // Expense Categories (16–24)
+    "Salaries & Benefits",                       //16
+    "Supplies & Services",                       //17
+    "Student Assistance",                        //18
+    "Externally Contracted Services",             //19
+    "Amortization of Capital Assets",             //20
+    "Renovations & Alterations",                  //21
+    "Utilities, Taxes & Insurance",               //22
+    "Travel & Conferences",                      //23
+    "Interest on Long-Term Debt",                 //24
+
+    // Transfer-Out Nodes (25–30)
+    "Bioscience Facility & 235 Frontenac – Out",  //25
+    "Deferred Maintenance – Out",                //26
+    "Other Capital Transfers – Out",             //27
+    "Capital Project Loan Repayments – Out",      //28
+    "Research Overhead & Indirect Costs – Out",   //29
+    "Departmental Transfers – Out",              //30
+
+    // Fund Results (31–36)
+    "Operating Fund Surplus",                    //31
+    "Ancillaries Fund Surplus",                  //32
+    "Trust & Endowment Fund Surplus",             //33
+    "Research Fund Surplus",                     //34
+    "Capital Fund Surplus",                      //35
+    "Consolidated Entities Deficit",              //36
+
+    // Revenue Adjustments (37)
+    "Revenue Adjustments & Eliminations",         //37
+
+    // Transfer-In Nodes (38–43)
+    "Bioscience Facility & 235 Frontenac – In",   //38
+    "Deferred Maintenance – In",                 //39
+    "Other Capital Transfers – In",              //40
+    "Capital Project Loan Repayments – In",       //41
+    "Research Overhead & Indirect Costs – In",    //42
+    "Departmental Transfers – In"                //43
+  ],
+
+  links: [
+    // -------- REVENUE → FUNDS --------
+
+    { source: 0, target: 10, value: 419.948 },
+
+    { source: 1, target: 10, value: 247.202 },
+
+    { source: 2, target: 10, value: 20.111 },
+    { source: 2, target: 12, value: 25.109 },
+    { source: 2, target: 13, value: 203.237 },
+
+    { source: 3, target: 10, value: 11.947 },
+    { source: 3, target: 11, value: 110.768 },
+    { source: 3, target: 15, value: 1.459 },
+
+    { source: 4, target: 10, value: 34.750 },
+    { source: 4, target: 12, value: 48.261 },
+    { source: 4, target: 13, value: 1.395 },
+    { source: 4, target: 15, value: 0.112 },
+
+    { source: 5, target: 10, value: 28.774 },
+    { source: 5, target: 13, value: 2.125 },
+    { source: 5, target: 14, value: 0.595 },
+
+    { source: 6, target: 14, value: 29.325 },
+    { source: 6, target: 15, value: 0.293 },
+
+    { source: 7, target: 10, value: 3.506 },
+    { source: 7, target: 12, value: 25.920 },
+
+    // Unallocated investment income
+    { source: 8, target: 10, value: 86.791 },
+    { source: 8, target: 12, value: 55.045 },
+    { source: 8, target: 14, value: 2.531 },
+
+    // Negative expense entries / credits
+    { source: 9, target: 14, value: 30.362 },
+    { source: 9, target: 15, value: 3.184 },
+
+    // -------- FUNDS → EXPENSES --------
+
+    // Operating Fund
+    { source: 10, target: 16, value: 522.343 },
+    { source: 10, target: 17, value: 111.160 },
+    { source: 10, target: 18, value: 41.267 },
+    { source: 10, target: 19, value: 12.591 },
+    { source: 10, target: 21, value: 0.794 },
+    { source: 10, target: 22, value: 21.782 },
+    { source: 10, target: 23, value: 10.530 },
+
+    // Ancillaries Fund
+    { source: 11, target: 16, value: 13.584 },
+    { source: 11, target: 17, value: 5.915 },
+    { source: 11, target: 19, value: 35.166 },
+    { source: 11, target: 21, value: 13.379 },
+    { source: 11, target: 22, value: 7.057 },
+    { source: 11, target: 23, value: 0.065 },
+
+    // Trust & Endowment Fund
+    { source: 12, target: 16, value: 32.265 },
+    { source: 12, target: 17, value: 13.370 },
+    { source: 12, target: 18, value: 42.206 },
+    { source: 12, target: 19, value: 2.442 },
+    { source: 12, target: 21, value: 0.931 },
+    { source: 12, target: 22, value: 0.098 },
+    { source: 12, target: 23, value: 2.162 },
+
+    // Research Fund
+    { source: 13, target: 16, value: 76.145 },
+    { source: 13, target: 17, value: 75.792 },
+    { source: 13, target: 18, value: 23.696 },
+    { source: 13, target: 19, value: 29.177 },
+    { source: 13, target: 21, value: 1.728 },
+    { source: 13, target: 22, value: 0.121 },
+    { source: 13, target: 23, value: 9.918 },
+
+    // Capital Fund
+    { source: 14, target: 20, value: 67.290 },
+    { source: 14, target: 21, value: 21.299 },
+    { source: 14, target: 24, value: 16.588 },
+
+    // Consolidated Entities
+    { source: 15, target: 16, value: 3.474 },
+    { source: 15, target: 20, value: 2.290 },
+    { source: 15, target: 22, value: 0.954 },
+    { source: 15, target: 23, value: 0.008 },
+    { source: 15, target: 24, value: 0.085 },
+
+    // -------- INTERFUND TRANSFERS --------
+
+    // Bioscience Facility & 235 Frontenac
+    { source: 10, target: 25, value: 26.554 },
+    { source: 38, target: 14, value: 26.554 },
+
+    // Deferred Maintenance
+    { source: 10, target: 26, value: 13.093 },
+    { source: 39, target: 14, value: 13.093 },
+
+    // Other Capital Transfers
+    { source: 10, target: 27, value: 1.901 },
+    { source: 40, target: 11, value: 0.520 },
+    { source: 40, target: 14, value: 1.381 },
+
+    // Capital Project Loan Repayments
+    { source: 10, target: 28, value: 10.224 },
+    { source: 11, target: 28, value: 16.917 },
+    { source: 41, target: 14, value: 27.141 },
+
+    // Research Overhead & Indirect Costs
+    { source: 11, target: 29, value: 12.670 },
+    { source: 13, target: 29, value: 4.952 },
+    { source: 42, target: 10, value: 17.622 },
+
+    // Departmental Transfers
+    { source: 10, target: 30, value: 10.870 },
+    { source: 12, target: 30, value: 5.378 },
+    { source: 43, target: 11, value: 0.030 },
+    { source: 43, target: 13, value: 16.218 },
+
+    // -------- FUND RESULTS --------
+
+    { source: 10, target: 31, value: 87.542 },
+    { source: 11, target: 32, value: 6.565 },
+    { source: 12, target: 33, value: 55.483 },
+    { source: 13, target: 34, value: 1.446 },
+    { source: 14, target: 35, value: 11.110 },
+
+    // Consolidated Entities reported deficit
+    { source: 36, target: 15, value: 1.771 },
+
+    // -------- NEGATIVE REVENUE ADJUSTMENTS --------
+
+    { source: 14, target: 37, value: 14.695 },
+    { source: 15, target: 37, value: 0.008 }
+  ]
+},
+
+// ====================== WESTERN UNIVERSITY ======================
+[Institutions.WESTERN]: {
+  name: "Western University",
+  fiscalYear: "Year ended April 30, 2026",
+  currencyNote: "All amounts in millions of dollars (Western University Combined Financial Statements 2026).",
+
+  nodes: [
+    // Revenue Sources (0–7)
+    "Government Grants – General Operations", // 0
+    "Restricted Grants & Contracts",          // 1
+    "Student Fees",                           // 2
+    "Sales & Services",                       // 3
+    "Investment Returns",                     // 4
+    "Donations",                              // 5
+    "Recoverable Salaries & Benefits",        // 6
+    "Other Revenues",                         // 7
+
+    // Consolidated Activity (8)
+    "Consolidated University Activity",       // 8
+
+    // Expenses (9–16)
+    "Salaries, Benefits & Compensation",      // 9
+    "Operating Costs",                        // 10
+    "Scholarships & Bursaries",               // 11
+    "Amortization of Capital Assets",         // 12
+    "Cost of Sales & Services",               // 13
+    "Repairs & Maintenance",                  // 14
+    "Utilities & Taxes",                      // 15
+    "Interest",                               // 16
+
+    // Result (17)
+    "Excess of Revenue over Expenses"         // 17
+  ],
+
+  links: [
+    // -------- REVENUE → CONSOLIDATED ACTIVITY --------
+    { source: 0, target: 8, value: 291.430 },
+    { source: 1, target: 8, value: 289.045 },
+    { source: 2, target: 8, value: 569.160 },
+    { source: 3, target: 8, value: 229.644 },
+    { source: 4, target: 8, value: 272.846 },
+    { source: 5, target: 8, value: 54.847 },
+    { source: 6, target: 8, value: 15.637 },
+    { source: 7, target: 8, value: 29.498 },
+
+    // -------- CONSOLIDATED ACTIVITY → EXPENSES --------
+    { source: 8, target: 9, value: 927.039 },
+    { source: 8, target: 10, value: 255.288 },
+    { source: 8, target: 11, value: 96.674 },
+    { source: 8, target: 12, value: 85.710 },
+    { source: 8, target: 13, value: 41.514 },
+    { source: 8, target: 14, value: 36.537 },
+    { source: 8, target: 15, value: 29.949 },
+    { source: 8, target: 16, value: 11.727 },
+
+    // -------- CONSOLIDATED SURPLUS --------
+    { source: 8, target: 17, value: 267.669 }
+  ]
+},
+
+
+
   // ====================== UNIVERSITY OF KING’S COLLEGE ======================
   [Institutions.KINGS]: {
     name: "University of King’s College",
@@ -1519,68 +1832,178 @@ const sankeyDatasets = {
     ]
   },
 
-    [Institutions.MSVU]: {
-    name: "Mount Saint Vincent University",
-    fiscalYear: "Year ended March 31, 2025",
-    nodes: [
-      // Revenues
-      "Gov Grants – Operating",            //0
-      "Gov Grants – Restricted",           //1
-      "Student Fees",                      //2
-      "Investment Income",                 //3
-      "Donations & Other",                 //4
-      "Deferred Capital Contributions",    //5
-      "Other Revenue",                     //6
+    // ====================== MOUNT SAINT VINCENT UNIVERSITY ======================
+[Institutions.MSVU]: {
+  name: "Mount Saint Vincent University",
+  fiscalYear: "Year ended March 31, 2025",
+  currencyNote: "All amounts in millions of dollars (MSVU Audited Financial Statements 2025).",
 
-      // Funds
-      "Operating Fund",                    //7
-      "Restricted Special Purpose",        //8
-      "Internally Restricted Special",     //9
-      "Internally Restricted Endowments",  //10
-      "Capital Fund",                      //11
+  nodes: [
+    // Revenue Sources (0–7)
+    "Government Grants – Operating",              // 0
+    "Government Grants – Restricted",             // 1
+    "Student Fees",                               // 2
+    "Realized Investment Income",                 // 3
+    "Unrealized Investment Gain",                 // 4
+    "Donations & Other Grants",                   // 5
+    "Amortization of Deferred Capital Contributions", // 6
+    "Other Revenue",                              // 7
 
-      // Expenses
-      "Salaries & Benefits",               //12
-      "Cost of Sales",                     //13
-      "Operating Expenses",                //14
-      "Repairs & Maintenance",             //15
-      "Utilities",                         //16
-      "Amortization of Capital Assets",    //17
-      "Interest Expense",                  //18
-      "Scholarships & Bursaries",          //19
-      "Capital Expenditures"               //20
-    ],
-    links: [
-      { source: 0, target: 7,  value: 22.192 },
-      { source: 1, target: 7,  value: 3.478 },
-      { source: 2, target: 7,  value: 31.200 },
-      { source: 3, target: 7,  value: 0.118 },
-      { source: 4, target: 7,  value: 1.238 },
-      { source: 5, target: 11, value: 3.227 },
-      { source: 6, target: 7,  value: 0.069 },
+    // Funds (8–12)
+    "Operating Fund",                             // 8
+    "Capital Fund",                               // 9
+    "Restricted Special Purpose",                 // 10
+    "Internally Restricted Special Purpose",      // 11
+    "Internally Restricted Endowments",           // 12
 
-      { source: 1, target: 8,  value: 11.377 },
-      { source: 1, target: 9,  value: 1.521 },
-      { source: 1, target: 10, value: 0.148 },
+    // Expenses (13–22)
+    "Salaries & Employee Benefits",               // 13
+    "Cost of Sales",                              // 14
+    "Travel & Moving",                            // 15
+    "Operating Supplies",                         // 16
+    "Repairs & Maintenance",                      // 17
+    "Amortization of Capital Assets",             // 18
+    "Utilities",                                  // 19
+    "Interest",                                   // 20
+    "Scholarships, Awards & Bursaries",           // 21
+    "Other Expenditures"                          // 22
+  ],
 
-      { source: 5, target: 11, value: 2.063 },
+  links: [
+    // -------- REVENUE → FUNDS --------
 
-      { source: 7, target: 12, value: 50.308 },
-      { source: 7, target: 13, value: 1.098 },
-      { source: 7, target: 14, value: 8.844 },
-      { source: 7, target: 15, value: 1.484 },
-      { source: 7, target: 16, value: 1.886 },
-      { source: 7, target: 17, value: 4.265 },
-      { source: 7, target: 18, value: 0.718 },
-      { source: 7, target: 19, value: 2.788 },
+    // Government Grants – Operating
+    { source: 0, target: 8, value: 22.150002 },
+    { source: 0, target: 9, value: 0.266822 },
 
-      { source: 8,  target: 19, value: 11.377 },
-      { source: 9,  target: 19, value: 1.521 },
-      { source: 10, target: 19, value: 0.148 },
+    // Government Grants – Restricted
+    { source: 1, target: 8, value: 3.137951 },
+    { source: 1, target: 10, value: 10.033851 },
+    { source: 1, target: 11, value: 0.014920 },
 
-      { source: 11, target: 20, value: 3.150 }
-    ]
-  },   
+    // Student Fees
+    { source: 2, target: 8, value: 38.470696 },
+    { source: 2, target: 9, value: 0.599237 },
+
+    // Realized Investment Income
+    { source: 3, target: 8, value: 1.742124 },
+    { source: 3, target: 9, value: 0.010000 },
+    { source: 3, target: 10, value: 0.024803 },
+    { source: 3, target: 11, value: 0.272733 },
+    { source: 3, target: 12, value: 0.157576 },
+
+    // Unrealized Investment Gain
+    { source: 4, target: 12, value: 0.036851 },
+
+    // Donations & Other Grants
+    { source: 5, target: 10, value: 0.797863 },
+    { source: 5, target: 11, value: 0.079974 },
+
+    // Amortization of Deferred Capital Contributions
+    { source: 6, target: 9, value: 1.137332 },
+
+    // Other Revenue
+    { source: 7, target: 8, value: 3.226752 },
+    { source: 7, target: 9, value: 0.039934 },
+    { source: 7, target: 10, value: 0.520907 },
+    { source: 7, target: 11, value: 1.162917 },
+
+
+    // -------- FUNDS → EXPENSES --------
+
+    // Operating Fund
+    { source: 8, target: 13, value: 50.308001 },
+    { source: 8, target: 14, value: 2.181601 },
+    { source: 8, target: 15, value: 1.062082 },
+    { source: 8, target: 16, value: 1.140916 },
+    { source: 8, target: 17, value: 1.465316 },
+    { source: 8, target: 19, value: 2.625460 },
+    { source: 8, target: 20, value: 0.643798 },
+    { source: 8, target: 21, value: 2.767614 },
+    { source: 8, target: 22, value: 5.587526 },
+
+    // Capital Fund
+    { source: 9, target: 13, value: 0.006661 },
+    { source: 9, target: 16, value: 0.043558 },
+    { source: 9, target: 17, value: 0.262537 },
+    { source: 9, target: 18, value: 2.438729 },
+    { source: 9, target: 22, value: 0.398904 },
+
+    // Restricted Special Purpose
+    { source: 10, target: 13, value: 5.942068 },
+    { source: 10, target: 15, value: 0.527349 },
+    { source: 10, target: 16, value: 0.651883 },
+    { source: 10, target: 17, value: 0.009751 },
+    { source: 10, target: 21, value: 0.420928 },
+    { source: 10, target: 22, value: 2.980492 },
+
+    // Internally Restricted Special Purpose
+    { source: 11, target: 13, value: 0.423470 },
+    { source: 11, target: 14, value: 0.016525 },
+    { source: 11, target: 15, value: 0.074563 },
+    { source: 11, target: 16, value: 0.288443 },
+    { source: 11, target: 22, value: 0.578592 }
+  ]
+},
+
+
+// ====================== MCMASTER UNIVERSITY ======================
+[Institutions.MCMASTER]: {
+  name: "McMaster University",
+  fiscalYear: "Year ended April 30, 2026",
+  currencyNote: "All amounts in millions of dollars (McMaster Annual Financial Report 2025–26).",
+
+  nodes: [
+    // Revenue Sources (0–8)
+    "Operating Grants",                              // 0
+    "Research Grants & Contracts",                   // 1
+    "Tuition Fees",                                  // 2
+    "Other Revenue",                                 // 3
+    "Ancillary Sales & Services",                    // 4
+    "Investment Income, Net",                        // 5
+    "Donations & Other Grants",                      // 6
+    "Research Overhead Grants",                      // 7
+    "Amortization of Deferred Capital Contributions",// 8
+
+    // Consolidated Activity (9)
+    "Consolidated University Activity",              // 9
+
+    // Expenses (10–14)
+    "Salaries & Wages",                              // 10
+    "Employee Benefits",                             // 11
+    "Supplies & Services",                           // 12
+    "Interest on Long-Term Obligations",              // 13
+    "Amortization of Capital Assets",                // 14
+
+    // Result (15)
+    "Excess of Revenue over Expenses"                // 15
+  ],
+
+  links: [
+    // -------- REVENUE → CONSOLIDATED ACTIVITY --------
+    { source: 0, target: 9, value: 333.747 },
+    { source: 1, target: 9, value: 225.239 },
+    { source: 2, target: 9, value: 408.535 },
+    { source: 3, target: 9, value: 188.710 },
+    { source: 4, target: 9, value: 107.388 },
+    { source: 5, target: 9, value: 197.804 },
+    { source: 6, target: 9, value: 75.701 },
+    { source: 7, target: 9, value: 13.450 },
+    { source: 8, target: 9, value: 56.513 },
+
+    // -------- CONSOLIDATED ACTIVITY → EXPENSES --------
+    { source: 9, target: 10, value: 728.848 },
+    { source: 9, target: 11, value: 162.913 },
+    { source: 9, target: 12, value: 410.392 },
+    { source: 9, target: 13, value: 18.009 },
+    { source: 9, target: 14, value: 103.706 },
+
+    // -------- CONSOLIDATED SURPLUS --------
+    { source: 9, target: 15, value: 183.219 }
+  ]
+},
+
+
 
 // ====================== MOUNT ALLISON UNIVERSITY ======================
 [Institutions.MTA]: {
@@ -2581,9 +3004,9 @@ document.addEventListener("DOMContentLoaded", () => {
     },
 
     [Institutions.MSVU]: {
-      revenue: 84.610652,
-      expenses: 82.846767,
-      result: 1.763885
+      revenue: 83.883,
+      expenses: 82.847,
+      result: 1.036
     },
 
     [Institutions.UNB]: {
@@ -2644,6 +3067,24 @@ document.addEventListener("DOMContentLoaded", () => {
       revenue: 1916.247,
       expenses: 1877.674,
       result: 38.573
+    },
+
+    [Institutions.QUEENS]: {
+      revenue: 1200.134,
+      expenses: 1184.126,
+      result: 160.375
+    },
+
+    [Institutions.WESTERN]: {
+      revenue: 1752.107,
+      expenses: 1484.438,
+      result: 267.669
+    },
+
+    [Institutions.MCMASTER]: {
+      revenue: 1607.087,
+      expenses: 1423.868,
+      result: 183.219
     }
   };
 
@@ -2658,7 +3099,10 @@ document.addEventListener("DOMContentLoaded", () => {
     [Institutions.UTORONTO]: "2025–26 (Audited Consolidated)",
     [Institutions.WATERLOO]: "2025–26 (Audited Consolidated)",
     [Institutions.MTA]: "2025–26 (Audited Consolidated)",
-    [Institutions.MCGILL]: "2025–26 (Audited Consolidated)"
+    [Institutions.MCGILL]: "2025–26 (Audited Consolidated)",
+    [Institutions.QUEENS]: "2025–26 (Audited Consolidated)",
+    [Institutions.WESTERN]: "2025–26 (Audited Consolidated)",
+    [Institutions.MCMASTER]: "2025–26 (Audited Consolidated)"
   };
 
   // ============================
@@ -2730,7 +3174,10 @@ document.addEventListener("DOMContentLoaded", () => {
     utoronto: document.getElementById("utoronto-interpretation"),
     waterloo: document.getElementById("waterloo-interpretation"),
     mta: document.getElementById("mta-interpretation"),
-    mcgill: document.getElementById("mcgill-interpretation")
+    mcgill: document.getElementById("mcgill-interpretation"),
+    queens: document.getElementById("queens-interpretation"),
+    western: document.getElementById("western-interpretation"),
+    mcmaster: document.getElementById("mcmaster-interpretation")
   };
 
   function updateInterpretationBoxes(shortKey) {
@@ -2763,7 +3210,10 @@ document.addEventListener("DOMContentLoaded", () => {
     utoronto: Institutions.UTORONTO,
     waterloo: Institutions.WATERLOO,
     mta: Institutions.MTA,
-    mcgill: Institutions.MCGILL
+    mcgill: Institutions.MCGILL,
+    queens: Institutions.QUEENS,
+    western: Institutions.WESTERN,
+    mcmaster: Institutions.MCMASTER
   };
 
   // ============================
